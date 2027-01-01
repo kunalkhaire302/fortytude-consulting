@@ -90,5 +90,28 @@
       "total-blocking-time": "90 ms",
       "cumulative-layout-shift": "0"
     }
+  },
+  {
+    "revision": "4c012de",
+    "url": "https://fortytude-consulting.vercel.app/",
+    "time": "2027-01-01T11:08:48.976Z",
+    "lighthouse": "13.9.1",
+    "device": "mobile",
+    "throttling": "simulate",
+    "hero": "https://fortytude-consulting.vercel.app/images/valley-760.webp",
+    "transferBytes": 67733,
+    "scores": {
+      "performance": 85,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": "1.3 s",
+      "largest-contentful-paint": "2.3 s",
+      "speed-index": "2.5 s",
+      "total-blocking-time": "500 ms",
+      "cumulative-layout-shift": "0.001"
+    }
   }
 ]

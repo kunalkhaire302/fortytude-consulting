@@ -1,47 +1,75 @@
-# Fortytude Consulting · four-minute walkthrough
+# Fortytude Consulting · walkthrough transcript
 
-Use [the live site](https://fortytude-consulting.vercel.app/) in a clean browser. Prepare a second 390px viewport and the [original homepage](deliverables/v2/after/hero.png). Show the pointer, pause on changes and keep the demo notice in frame. Use fictional contact details only.
+A Chrome screen recording of the production export, with synthetic narration and captions. All example data is fictional. [Visit the website](https://fortytude-consulting.vercel.app/).
 
-## 0:00–0:30 · The problem
+## 0:01 · The request
 
-*Briefly show the old opening, then switch to the new homepage.*
+Welcome to Fortytude Consulting. Imagine you run a support team, and a customer asks for a replacement because their parcel hasn't arrived.
 
-“Can an AI assistant promise a replacement for a missing parcel? That question shaped this redesign for Fortytude Consulting. The audience includes founders who need an understandable example, technical leads who want to inspect the safeguards, and product owners who just need better software. In the previous version the line across the bridge finished drawing whether you were reading or not. I wanted the first thing people saw to be a business request on its way to a person.”
+On the homepage, I can start a project right away. But first, I want to see how the software would handle that request.
 
-## 0:30–1:10 · The invitation
+The bridge gives me a quick introduction. I can open the customer's request here, and follow it across the valley.
 
-*Open Request, Agent harness and Reviewed reply in order. Dismiss the last note with Escape. Scroll slowly through the crossing and back once. Follow the line into the four checks.*
+This middle stop explains what an agent harness does. It connects the model to the order, the shipping information, and the company's rules.
 
-“The headline introduces the offer. Beside it, you can go straight to a project brief or explore the technical side. The bridge gives you a third way to understand the idea in a few seconds. A customer asks for help. The software checks an order and the company’s rules. A specialist reviews what to say. The bridge deck picks up the long stroke of the F in the logo. The little rust marks are working controls, so you can explore the example with a keyboard or by touch.”
+At the other end, a person checks the reply. As I scroll, the line connects the illustration to a specific order.
 
-## 1:10–2:15 · Follow the request
+## 0:41 · The harness
 
-*Press Play and let it advance. Pause. Select Tools, Memory, Permissions, then Review. Keep the evidence in frame.*
+A chatbot could write an apology immediately. It would still need evidence before it could say where the parcel was, or promise a replacement.
 
-“This example uses fictional data. At the beginning we have a ticket and an order number. We don’t know where the parcel is. Follow the rust arrow from the carrier to the evidence. Watch what changes when the carrier responds. The parcel is delayed and it’s due tomorrow. Memory keeps that date attached to this ticket.
+Here are the four checks. The software looks up the carrier, remembers the new date, checks permissions, and compares the reply with the evidence.
 
-“Now there’s a different question. Is the assistant allowed to send another parcel? Here the permission check limits the action to preparing a draft. At Review you can read the proposed reply and compare it with the carrier’s update. A human still owns the decision. You can also open the full example and read it at your own pace.”
+## 0:59 · Simulation
 
-*Follow See how the parts connect. Select Rules, expand Technical notes, then select Tools.*
+I can try this for myself with a fictional support ticket. I'll start playback, then pause to explore the steps at my own pace.
 
-“An engineer can take a shorter route through this diagram. These arrows show what moves between components. Here we check read access before calling the carrier. That’s separate from permission to authorize a replacement.”
+The task plan identifies a missing fact. Before we offer a second shipment, we need to know what happened to the first one.
 
-## 2:15–3:00 · Services and collaboration
+When I select Tools, the carrier reports a delay. Watch the delivery estimate change from unknown to tomorrow.
 
-*Open Capabilities. Switch between Custom software development and Workflow automation. Open Approach and select Discover, Architect, Validate and Evolve.*
+Memory keeps that date with the right ticket. That way, the customer doesn't have to repeat the question when the system prepares a reply.
 
-“Fortytude also builds conventional software. Each service has a different example. Here’s a scheduling problem, and here’s a mismatch between an invoice and a purchase order.
+Permissions make an important distinction. The software can draft a response, but it can't authorize another shipment.
 
-“On Approach, follow a single dispatch schedule. One technician has overlapping jobs. We add travel time, test that a second booking gets blocked and then adjust the buffer after feedback. At each phase you can see what the client contributes and what they take away. This is a proposed way to work together.”
+Here's the draft. It explains the delay and tells the customer that someone will review the replacement request.
 
-## 3:00–3:35 · The mobile handoff
+At Review, I can compare the draft with the carrier update. The facts match. A human still has to decide what to do next.
 
-*Show the phone viewport and pick a step on the harness page. Open Capabilities. Choose Custom software development and Discuss this service. Preview the incomplete form, then enter “Schedule two visits without a clash”, “Alex Example” and “alex@example.org”. Preview, copy and edit.*
+If I'm evaluating the engineering, I can open the technical details. I can also read the whole example without running the animation.
 
-“The service is already selected. If I skip a required field, the page brings me back to it. I can leave budget, timing and organization for later. This is a local preview. I can copy the brief or go back to edit it. No inquiry has been sent.”
+## 2:01 · Architecture
 
-## 3:35–4:00 · What to check next
+Let's look at how the pieces connect. On the agent harness page, I can follow the arrows or jump directly to the component I care about.
 
-*Return to the simulator. Show arrow-key selection, the static explanation and the footer.*
+I'll select Rules. Here, the system checks access before calling the carrier. The technical notes explain where that check happens.
 
-“Keyboard controls, a reduced-motion mode and the written example give visitors different ways through the same material. The browser tests checked that the controls stay in place. The next check needs real people. I’d ask a first-time visitor to explain who can approve the replacement, and listen for where the explanation breaks down.”
+Now I'll select Tools. The description changes to show what a connection can read, and how the result passes into memory.
+
+Further down, I can switch examples. An invoice check compares totals, while an internal search checks whether I can access the source.
+
+## 2:35 · Capabilities
+
+Fortytude also builds conventional software. Under Capabilities, I'll choose custom software development and look at a scheduling example.
+
+The example explains the problem, the systems involved, and what the team could deliver. I can share this particular service using the page address.
+
+## 2:53 · Approach
+
+On Approach, I can see how a project might develop. One technician has two overlapping appointments. The client helps define the constraint.
+
+In the next phase, travel time becomes part of the plan. The working schedule moves the second visit to a later slot.
+
+Validation tests a double booking. Later, feedback from dispatchers changes the travel allowance again. The same schedule shows the effect of each decision.
+
+## 3:20 · Project brief
+
+Let's start an inquiry from the custom software example. The service I chose travels with me, so I don't have to select it again.
+
+I'll describe the scheduling problem and use fictional contact details. Organization, timeline, and budget can wait until I know more.
+
+This is a local demonstration. I can preview the brief, copy it, or return to edit it. Nothing has been sent to the company.
+
+## 3:46 · Closing
+
+That's the visitor journey, from one unanswered question to a concrete project brief. Thanks for taking a look at Fortytude Consulting.

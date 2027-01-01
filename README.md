@@ -2,27 +2,37 @@
 
 [Live website](https://fortytude-consulting.vercel.app/) · [Public source](https://github.com/kunalkhaire302/fortytude-consulting) · [Browser and performance report](TEST_REPORT.md) · [Walkthrough script](DEMO_VIDEO_SCRIPT.md)
 
+[Logo files](deliverables/branding/) · [Desktop and mobile screens](deliverables/after/) · [Design rationale](#design-rationale)
+
 A five-page internship design project for a software consultancy. Follow a fictional support request through an agent harness, compare six services, explore a proposed engagement and prepare a brief. **The contact form only previews and copies text on your device.**
 
 ![Fortytude homepage showing an illustrated bridge between a request and a reviewed reply](deliverables/after/hero.png)
 
 ## Design rationale
 
-**Intelligence, engineered.**
+**Would you let a chatbot promise a replacement for a missing parcel?** It could write a thoughtful apology in seconds. But has it checked the carrier, and who gets to approve another shipment? I built the site around those questions because they give a visitor a concrete way to judge what Fortytude could build.
 
-Imagine asking a support assistant to replace a missing parcel. It can write a reassuring answer right away. But has it checked the carrier? Can it authorize a replacement? Those two questions explain why a business might hire Fortytude better than a list of model features.
+### Who I designed for
 
-I designed the site for three people who might arrive at that decision differently. A founder needs to recognize a business problem quickly. An engineering lead wants to see how the system handles permissions and errors. A product owner may simply need a better scheduling tool. The homepage offers a short explanation and two immediate paths. The main navigation also takes someone with a conventional software project straight to Capabilities.
+I had three visitors in mind. A founder needs to recognize a business problem quickly. An engineering lead wants to inspect how the software handles access and errors. A product owner may simply need a better scheduling tool. Each can take a different route from the first screen. The project brief is one click away, the technical explanation has its own page, and Capabilities gives conventional software equal standing alongside AI work.
 
-The first version's exploded illustration made the subject look like equipment. Its service accordions also moved choices away when someone opened a description. The next version introduced a bridge, but its animation finished on a timer and the explanation started over below it. In the final opening I split the large statement from the smaller offer, leaving both actions available immediately. A person can follow a request across a viaduct, pause at the harness and see where human review enters. That crossing gives the site a visual identity and provides a short explanation for readers who never run the simulation.
+### Why the F and the bridge
 
-I kept the angled F because its silhouette works at small sizes. I adjusted its weight against the wordmark and picked up its long horizontal strokes in the bridge. Warm paper and dark pine give the artwork room to show fine lines. Rust marks the path across the valley. Pale green picks out a selection or a piece of evidence. Geist keeps the reading and interface text quiet, Newsreader italic gives the customer's voice a different texture, and IBM Plex Mono helps separate a stage count from the story.
+The original exploded illustration made the offer look like hardware. I kept the angled F because it stays legible at favicon size, then used its long horizontal strokes as the starting point for a bridge. Its three stops tell a short story. A customer asks a question, software gathers evidence, and a person reviews the reply.
 
-As the reader scrolls, an envelope crosses the valley. The line branches into four checks for one order. Scroll back and the sequence reverses. With motion reduced, those relationships appear fully drawn. The homepage simulation follows the same ticket. A carrier lookup changes the expected date from unknown to tomorrow. The date stays with the ticket as permission checks narrow the next action to a draft. The final step shows the actual words a specialist would review. Visitors can replay any part or read the entire example at once. The Agent Harnesses page goes deeper with a connected architecture and optional engineering notes. At phone widths a picker and adjacent steps replace a grid whose labels were too small.
+Warm paper and dark pine leave room for the fine lines of the landscape. Rust traces the request, while pale green marks a selection or a result. I paired Geist with Newsreader italic so a customer’s words have a different voice from a system update. The small monospaced labels are reserved for details such as the current stage.
 
-Capabilities pairs a stable index with six different working examples. The selected service carries into Contact. Approach takes one scheduling conflict through five proposed phases so a buyer can see what decisions and deliverables to expect. Four required fields keep the brief short. Someone who needs to ask a colleague about budget can come back to that question later in the same session.
+### How the five pages work together
 
-There are no invented clients, testimonials, performance promises or contact details. The scenarios are illustrative, and the brief stays local because no delivery destination was supplied. With more time I would ask prospective buyers to explain who can approve the parcel replacement, watch them find a non-AI service, and test the mobile diagram with screen-reader users. Those observations would tell me whether the explanation earns its space.
+On Home, the visitor can follow one fictional ticket. The delivery estimate starts out unknown. After the carrier lookup it changes to tomorrow. That date stays on screen beside the draft, so the visitor can check the reply for themselves. The complete written example is available without playback.
+
+Agent Harnesses lets an engineer inspect individual decisions. On a phone, a selector replaces the nine-part diagram because the labels became too small. Capabilities carries a chosen service into Contact. Approach follows one scheduling conflict through five proposed phases. Seeing two appointments move apart makes the effect of a travel rule easier to understand than a generic project timeline.
+
+### What I left out and what I’d test next
+
+I left out invented testimonials, client logos and performance promises. No approved inbox was available, so the form produces a brief visitors can copy and edit. It clearly says that nothing has been sent.
+
+With more time, I’d ask first-time visitors to explain who can authorize the replacement, watch how they find a non-AI service, and test the phone controls with screen-reader users. Those observations would help me decide which explanations to shorten and where people need more detail.
 
 ## Submission materials
 
