@@ -28,8 +28,13 @@ export function Crossing() {
     >
       <picture>
         <source
+          media="(max-width: 760px)"
+          srcSet="/images/valley-760.webp 760w, /images/valley-1144.webp 1144w"
+          sizes="100vw"
+        />
+        <source
           srcSet="/images/crossing-1200.webp 1200w, /images/crossing-2172.webp 2172w"
-          sizes="(max-width:760px) 170vw, 100vw"
+          sizes="100vw"
         />
         <img
           src="/images/crossing-2172.webp"

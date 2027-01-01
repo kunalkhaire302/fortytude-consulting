@@ -38,7 +38,7 @@ with sync_playwright() as p:
             page.locator('#category').wait_for()
     print('Browser errors',errors,flush=True)
     assert not errors
-    for path in ['/robots.txt','/sitemap.xml','/brand/primary.svg','/brand/reverse.svg','/brand/favicon.svg','/images/crossing-2172.webp','/images/crossing-1200.webp','/images/letter-900.webp','/images/social.png']:
+    for path in ['/robots.txt','/sitemap.xml','/brand/primary.svg','/brand/reverse.svg','/brand/favicon.svg','/images/crossing-2172.webp','/images/crossing-1200.webp','/images/letter-900.webp','/images/valley-760.webp','/images/valley-1144.webp','/images/social.png']:
         resource=ctx.request.get(site+path)
         print(resource.status,path,resource.headers.get('content-type'),flush=True)
         assert resource.ok
