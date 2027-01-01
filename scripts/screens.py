@@ -31,6 +31,7 @@ with sync_playwright() as pw:
                 elif path=='contact':
                     page.get_by_text('Preview inquiry').click()
                     page.locator('#category-error').wait_for()
+                    page.locator('form').evaluate("el=>el.scrollIntoView({block:'start'})")
                     page.screenshot(path=states/'validation.png')
                     page.locator('#category').select_option(label='Custom software development')
                     page.locator('#description').fill('Schedule two service visits without double booking a technician.')
@@ -38,6 +39,7 @@ with sync_playwright() as pw:
                     page.locator('#email').fill('alex@example.org')
                     page.get_by_text('Preview inquiry').click()
                     page.locator('.brief').wait_for()
+                    page.locator('.brief').evaluate("el=>el.scrollIntoView({block:'center'})")
                     page.screenshot(path=states/'preview.png')
             if name!='desktop':continue
             if not path:
