@@ -135,7 +135,11 @@ dt {
 .kicker i {
   width: 17px;
   height: 13px;
-  background: repeating-linear-gradient(90deg, #9ddc29 0 4px, transparent 4px 6px);
+  background: repeating-linear-gradient(
+    90deg,
+    #9ddc29 0 4px,
+    transparent 4px 6px
+  );
   transform: skew(-27deg);
   margin-left: 3px;
 }
@@ -245,10 +249,20 @@ nav a[aria-current]:after,
 nav a[aria-current]:after {
   height: 2px;
 }
-.toggle {
+.disclosure {
   display: none;
+}
+.toggle span {
+  display: flex;
+  align-items: center;
   gap: 10px;
-  min-height: 44px;
+}
+.disclosure[open] .toggle svg {
+  transform: none;
+}
+.disclosure[open] .toggle span:first-child,
+.disclosure:not([open]) .toggle span:last-child {
+  display: none;
 }
 .cta,
 .textLink,
@@ -604,14 +618,14 @@ figcaption .mono {
     --gutter: 5vw;
     --display: 7.65vw;
   }
-  .toggle {
-    display: flex;
+  .disclosure {
+    display: block;
   }
   .bar nav {
     display: none;
     margin: 0;
   }
-  .bar nav.open {
+  .bar .disclosure[open] + nav {
     display: flex;
     flex-direction: column;
     align-items: stretch;

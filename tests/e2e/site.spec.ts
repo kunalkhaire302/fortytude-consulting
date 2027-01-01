@@ -17,7 +17,13 @@ const test = base.extend<{ checkErrors: void }>({
     { auto: true },
   ],
 });
-const routes = ["/", "/capabilities/", "/agent-harnesses/", "/approach/", "/contact/"];
+const routes = [
+  "/",
+  "/capabilities/",
+  "/agent-harnesses/",
+  "/approach/",
+  "/contact/",
+];
 test("desktop navigation, history and hero controls", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel("Next layer").click();
@@ -28,14 +34,19 @@ test("desktop navigation, history and hero controls", async ({ page }) => {
   await page.getByText("Explore agent harnesses").click();
   await expect(page).toHaveURL(/agent-harnesses\/$/);
   await page.goBack();
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Intelligence");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "Intelligence",
+  );
   await page.goForward();
   for (const route of routes.slice(1)) {
     await page
       .locator('header nav a[href="' + route + '"]')
       .first()
       .click();
-    await expect(page.locator("header [aria-current]")).toHaveAttribute("href", route);
+    await expect(page.locator("header [aria-current]")).toHaveAttribute(
+      "href",
+      route,
+    );
   }
   await page.locator("header .brand").click();
   await expect(page.getByText("Scroll to explore")).toBeVisible();
@@ -60,14 +71,30 @@ test("mobile keyboard menu and skip navigation", async ({ page }) => {
       .locator('#menu a[href="' + route + '"]')
       .first()
       .click();
-    await expect(page.locator("header [aria-current]")).toHaveAttribute("href", route);
-    await expect(menu).toHaveAttribute("aria-expanded", "false");
+    await expect(page.locator("header [aria-current]")).toHaveAttribute(
+      "href",
+      route,
+    );
+    await expect(page.locator("#menu")).toBeHidden();
   }
 });
-test("guided sequence, manual selection and technical disclosure", async ({ page }) => {
+test.describe("native menu", () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 375, height: 812 } });
+  test("can navigate before client JavaScript runs", async ({ page }) => {
+    await page.goto("/");
+    await page.locator(".toggle").click();
+    await page.locator("#menu").getByText("Capabilities").click();
+    await expect(page).toHaveURL(/capabilities\/$/);
+  });
+});
+test("guided sequence, manual selection and technical disclosure", async ({
+  page,
+}) => {
   await page.goto("/#simulation");
   await page.getByText("Play simulation").click();
-  await expect(page.getByText("Identify the missing fact")).toBeVisible({ timeout: 10000 });
+  await expect(page.getByText("Identify the missing fact")).toBeVisible({
+    timeout: 10000,
+  });
   await page.getByText("Pause", { exact: true }).click();
   await page.getByLabel("Next step").click();
   await page.getByText("Technical details").click();
@@ -94,12 +121,17 @@ test("select service and preview inquiry with recovery", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await page.getByRole("button", { name: /Backend systems/ }).click();
-  await page.getByText("Explore this capability", { exact: true }).filter({ visible: true }).click();
-  await expect(page.getByRole("button", { name: /Backend systems/ })).toHaveAttribute(
-    "aria-expanded",
-    "true",
-  );
-  await page.getByText("Discuss this service").filter({ visible: true }).click();
+  await page
+    .getByText("Explore this capability", { exact: true })
+    .filter({ visible: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: /Backend systems/ }),
+  ).toHaveAttribute("aria-expanded", "true");
+  await page
+    .getByText("Discuss this service")
+    .filter({ visible: true })
+    .click();
   await expect(page.locator("select")).toHaveValue("Backend systems and APIs");
   await page.getByText("Preview inquiry").click();
   await expect(page.locator("form").getByRole("alert")).toHaveCount(3);
@@ -123,17 +155,24 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
       await expect(page.locator("h1")).toHaveCount(1);
       const issues = await page.evaluate(() => {
         const errors: string[] = [];
-        if (document.documentElement.scrollWidth > innerWidth) errors.push("page overflow");
+        if (document.documentElement.scrollWidth > innerWidth)
+          errors.push("page overflow");
         for (const el of document.querySelectorAll(
           "h1,h2,h3,p,a,button,input,textarea,select,summary,figcaption",
         )) {
           const r = el.getBoundingClientRect();
-          if (!r.width || el.closest("[inert]") || getComputedStyle(el).visibility === "hidden")
+          if (
+            !r.width ||
+            el.closest("[inert]") ||
+            getComputedStyle(el).visibility === "hidden"
+          )
             continue;
           if (
             r.left < -1 ||
             r.right > innerWidth + 1 ||
-            (!(el instanceof HTMLInputElement) && el.scrollWidth > el.clientWidth + 2 && el.clientWidth)
+            (!(el instanceof HTMLInputElement) &&
+              el.scrollWidth > el.clientWidth + 2 &&
+              el.clientWidth)
           )
             errors.push(el.outerHTML.slice(0, 95));
         }
@@ -150,5 +189,7 @@ for (const route of routes)
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();
-    expect(results.violations.map((v) => [v.id, v.nodes.map((n) => n.target)])).toEqual([]);
+    expect(
+      results.violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
+    ).toEqual([]);
   });

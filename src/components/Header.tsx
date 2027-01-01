@@ -8,32 +8,34 @@ import { Brand, CTA } from "./shared";
 
 export function Header() {
   const path = usePathname();
-  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const toggle = useRef<HTMLButtonElement>(null);
+  const disclosure = useRef<HTMLDetailsElement>(null);
+  const toggle = useRef<HTMLElement>(null);
+  function closeMenu() {
+    if (disclosure.current) disclosure.current.open = false;
+  }
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
-    const close = () => setOpen(false);
     const resize = window.matchMedia("(min-width: 961px)");
     onScroll();
     document.addEventListener("scroll", onScroll, { passive: true });
-    resize.addEventListener("change", close);
-    window.addEventListener("popstate", close);
+    resize.addEventListener("change", closeMenu);
+    window.addEventListener("popstate", closeMenu);
     return () => {
       document.removeEventListener("scroll", onScroll);
-      resize.removeEventListener("change", close);
-      window.removeEventListener("popstate", close);
+      resize.removeEventListener("change", closeMenu);
+      window.removeEventListener("popstate", closeMenu);
     };
   }, []);
   return (
     <header
       className={scrolled ? "scrolled" : ""}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+        if (!e.currentTarget.contains(e.relatedTarget)) closeMenu();
       }}
       onKeyDown={(e) => {
-        if (e.key === "Escape" && open) {
-          setOpen(false);
+        if (e.key === "Escape" && disclosure.current?.open) {
+          closeMenu();
           toggle.current?.focus();
         }
       }}
@@ -41,25 +43,29 @@ export function Header() {
       <div
         className="wrap bar"
         onClick={(e) => {
-          if ((e.target as Element).closest("a")) setOpen(false);
+          if ((e.target as Element).closest("a")) closeMenu();
         }}
       >
         <Brand />
-        <button
-          ref={toggle}
-          aria-expanded={open}
-          aria-controls="menu"
-          className="toggle"
-          onClick={() => setOpen(!open)}
-        >
-          {open ? "Close" : "Menu"}
-          {open ? <X /> : <Menu />}
-        </button>
-        <nav aria-label="Main" id="menu" className={open ? "open" : ""}>
+        <details className="disclosure" ref={disclosure}>
+          <summary ref={toggle} className="toggle" aria-controls="menu">
+            <span>
+              Menu <Menu />
+            </span>
+            <span>
+              Close <X />
+            </span>
+          </summary>
+        </details>
+        <nav aria-label="Main" id="menu">
           {links.map(([href, title]) => (
             <a
               key={href}
-              aria-current={path.replace(/\/$/, "") === href.slice(0, -1) ? "page" : undefined}
+              aria-current={
+                path.replace(/\/$/, "") === href.slice(0, -1)
+                  ? "page"
+                  : undefined
+              }
               href={href}
             >
               {title}
