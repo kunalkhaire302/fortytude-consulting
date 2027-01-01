@@ -1,0 +1,12 @@
+deliverables
+.qa
+.art
+.studio
+*.md
+tests
+scripts
+out
+test-results
+*.tsbuildinfo
+.git
+.env*

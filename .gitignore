@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+.art/
+.studio/
+.qa/
+.env*
+*.tsbuildinfo
+next-env.d.ts
+playwright-report/
+test-results/
+*.log
+.vercel/
+__pycache__/
