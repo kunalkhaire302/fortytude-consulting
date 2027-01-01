@@ -1,77 +1,42 @@
-# Fortytude Consulting • design record
+# Why a crossing?
 
-## Before implementation
+Fortytude’s most difficult sale is a distinction. A model can suggest a reply about a missing parcel. Someone still has to check the order and decide what the company is willing to promise. The redesign gives that gap a physical shape, then lets visitors examine the software that closes it.
 
-The hardest part of this brief is making a technical distinction credible in the absence of published customer evidence. Give a prospective buyer a working mental model and an example they can inspect. The primary task is deciding whether to discuss a project. Secondary tasks include learning how a harness constrains a model, assessing integration options and understanding how a project could run.
+[Baseline findings and three compositions](UI_UX_AUDIT.md) · [Wireframes](deliverables/wireframes/layouts.png) · [Information architecture](deliverables/documentation/information-architecture.png) · [Visitor journeys](deliverables/documentation/journeys.png)
 
-### Hypotheses and journey map
+## Who needs what?
 
-These are planning personas based on the assignment. No interviews or observations are implied.
+These are design hypotheses drawn from the assignment.
 
-|Visitor and pressure|First question|Exploration and likely obstacle|Decision and handoff|
+|Visitor|Question|Shortest useful path|What to test with people|
 |---|---|---|---|
-|Founder or operations lead with a support backlog|Can this help my team?|Home → compare model and system → run a single support request. Confusion over “harness” calls for a concrete draft with a human checkpoint.|Inspect other example workflows → discuss an automation project.|
-|CTO or engineer evaluating control over an AI integration|What can it actually access?|Agent Harnesses → browse layers and open technical detail. Hidden permissions would undermine trust.|Review validation on Approach → choose a service and open a scoped inquiry.|
-|Product owner replacing a manual process|Do you also build conventional software?|Capabilities → select custom software or APIs. AI messaging could otherwise obscure this route.|Inspect phases and client responsibilities → describe constraints in Contact.|
+|Founder or operations lead|Can the software act on a real request safely?|Bridge → parcel example → human review|Can they say who authorizes a replacement?|
+|Engineering lead|Which component controls access?|Agent Harnesses → Rules → Technical notes → Validate on Approach|Can they find the authorization boundary without playing the example?|
+|Product owner|Can Fortytude help with ordinary software?|Capabilities → Custom software → Discuss this service|Does the service description justify opening the brief?|
 
-### Sitemap and flows
+## From a static stack to an example
 
-```mermaid
-flowchart TD
- H[Home] --> C[Capabilities]
- H --> A[Agent Harnesses]
- H --> P[Approach]
- H --> Q[Contact]
- C --> S[Select service] --> Q
- H --> D[Support simulation] --> A
- A --> L[Layers and technical detail] --> P
- P --> Q
- Q --> V{Valid fields?}
- V -->|No| E[Edit in place] --> Q
- V -->|Yes| F[Local demo summary]
-```
+The original layered object emphasized equipment. In the selected composition, a request crosses a valley. A small reference to the angled F survives in the long deck, its supports and the directional arrows. The landscape is an invitation. Selectable HTML annotations explain each stop without depending on the illustration. Readers can go straight from the opening to a consultation or to the architecture page.
 
-All five destinations are available throughout. The mark leads home. Contact and the primary action lead to the same short form. No blog, account, pricing estimator or fabricated portfolio dilutes the choice.
+One unanswered question carries the reader from the panorama to the darker working area. The example uses a read-only lookup, ticket-specific facts, a restricted draft and a human decision. The carrier date first appears when there is evidence for it. The same draft stays visible during review, so a visitor can check the proposed promise. The plan describes the task in a single sentence. All records are fictional.
 
-### Direction review
+The detailed diagram follows a single possible execution path. Rules appear before the tool because access is checked before reading an order. The later Permissions stage in the simulation deals with a different authorization, the right to issue a replacement. A real orchestrator could revisit these checks many times. The linear trace makes a first read manageable. Technical notes cover exceptions and retries.
 
-|Direction|Usability|Differentiation|Brand fit|Feasibility|
-|---|---|---|---|---|
-|Engineering manual with exploded assembly|Layer names connect a concrete object to plain language|Strong silhouette with a bespoke part and matching mark|Makes dependencies and control visible|Pre-render once, animate HTML and SVG on top|
-|Typeset field notes with margin commentary|Excellent for sustained reading, slower to scan on phones|Strong editorial voice|Emphasizes consultation more than execution|Low runtime cost, high copy burden|
-|Live orchestration console on dark canvas|Strong for engineers, unfamiliar to buyers|Risk of resembling a software dashboard|Emphasizes state, obscures the people involved|Dense touch controls and motion need extensive fallback work|
+## Decisions visitors can feel
 
-Choose the manual. An exploded stack can be read at rest and gives the simulator a visual vocabulary. A literal brain suggests cognition alone. A network knot loses clarity at favicon scale. Use an F made of parallel cuts and a braced stem, equally legible in silhouette and stamped on the model. Use near-white paper, near-black ink, muted engineering lines and selective yellow-green for action and the active layer. Pair a close-set grotesk with a quiet monospace. Reuse rules, ports, indexed steps and paths. Set a twelve-column desktop grid with about 6% outer margins, four mobile columns, 4px spacing unit, 44px control targets, fast feedback and a reduced-motion path.
+|Problem|Interaction and reason|Trade-off|
+|---|---|---|
+|Two header actions led to the same place|One consultation link reduces choice. Compact navigation leaves the section heading in view.|The footer still includes a literal Contact link for people scanning for that word.|
+|Visitors may need more time|Playback starts on request. Opening the simulator notes pauses it. Manual selections cancel the timer. The complete text is always available.|Seven short stages give up some implementation depth.|
+|A moving target made step changes difficult|Playback and arrow buttons come before variable-length evidence. Single-choice radio groups work with arrow keys. On mobile, the current stage name appears immediately below progress.|On small screens the other stages use icons. The full ordered explanation keeps every label available.|
+|Switching services used to displace the index|The desktop index stays alongside the selected example. A native picker saves vertical space on phones. Each choice updates browser history and travels to Contact.|The phone picker shows only the selected item when closed.|
+|Five phases read like five unrelated promises|One dispatcher’s schedule changes from a collision to a tested plan. The travel allowance changes again after feedback. Phase links are bookmarkable.|This is a proposed engagement with fictional constraints.|
+|People may have no budget or dates yet|The four required fields stay visible. Optional details expand in place. Errors point to the field and the first one receives focus. Edit restores the original entries.|A local copy is the only handoff until a destination is confirmed.|
 
-### Preliminary layouts
+Proximity keeps the evidence, controls and customer question together. A continuous path and shared background group the architecture nodes. A visitor can follow the arrows or jump to the part that concerns them. Technical details are one disclosure away. Stable controls, visible progress and reversible changes reduce the cost of exploring.
 
-```text
-DESKTOP                                         MOBILE
-F Fortytude     links          consultation      F Fortytude     Menu
------------------------------------------------- -------------------
-Discipline        /   Layer callouts             Discipline
-Large headline    /   Exploded stack             Headline
-Supporting text   /   and circuit paths          Copy and actions
-Actions           /                              Assembly and labels
-Scroll cue                     figure controls   Figure controls
------------------------------------------------- -------------------
-Model vs system       comparison                 Comparison
-Dark simulator        stage detail + controls    Steps / detail / play
-Use cases             potential outcomes         Outcomes
-Service index         selected example           Inline service detail
-Process line          five stages                Vertical sequence
-Closing invitation    CTA                        Invitation
-Footer                links                      Footer
+## What the review changed
 
-Interior     title + short brief → diagram or index → detail → contact
-Contact      introduction | form → inline errors or local preview
-Mobile       introduction then single-column fields with optional details
-```
+The earliest V2 layout tests caught annotation labels extending outside their buttons. The label and marker now share a hit area. On the smallest phone view, seven identical completion marks made earlier steps difficult to recognize. The icons keep their identity as the path fills. The tracker shows when shipment evidence becomes available. Choosing Next on the process page brings the phase navigation back into view.
 
-### Implementation sequence
-
-1. Establish the symbol, local font licenses, illustrated assembly and tokens.
-2. Build static, pre-rendered routes with shared navigation and a compact footer. Keep interactive state local.
-3. Add the guided support example, architecture explorer, services and consultation demo. Use native form controls and links, with buttons for state.
-4. Check the actual build at nine widths, exercise flows and keyboard controls, review images, measure Lighthouse and repeat after fixes.
-5. Package the brand, diagrams, screens and walkthrough. Verify anonymous access to any published build and repository. No production mail until an endpoint and recipient are supplied.
+The full [review record](TEST_REPORT.md) distinguishes browser observations from assumptions about comprehension. The highest-value follow-up is a short, unprompted teach-back using the parcel example, followed by a task to find general software work. Measure where people look first and which promises they believe the software can make.

@@ -1,8 +1,9 @@
-import { Intro, TextLink } from "@/components/shared";
+import { TextLink } from "@/components/shared";
 export default function Missing() {
   return (
-    <Intro label="404" title="Page not found.">
+    <div className="wrap chapter">
+      <h1>Page not found.</h1>
       <TextLink href="/">Return home</TextLink>
-    </Intro>
+    </div>
   );
 }

@@ -1,134 +1,145 @@
 "use client";
-import { InteractiveButton } from "./InteractiveButton";
 import { useState } from "react";
-import { useSearchParams } from "next/navigation";
-import { layers, services } from "@/content";
-import { CTA, number, TextLink } from "./shared";
-import { ChevronDown, ArrowUpRight, Minus, Plus } from "lucide-react";
+import { layers, examples } from "@/content";
+import { Choices } from "./Choices";
+import { number } from "./shared";
+import {
+  ArrowRight,
+  ArrowDown,
+  ArrowLeft,
+  Mail,
+  BrainCircuit,
+  Route,
+  Database,
+  ShieldCheck,
+  NotebookTabs,
+  CheckCheck,
+  UserRound,
+  Send,
+  ChevronDown,
+} from "lucide-react";
 
+const nodes = [
+  [
+    "Objective",
+    "A customer asks for a replacement. The support system passes in their message and a verified order number.",
+    "Accept a structured request tied to an authenticated ticket and a single task.",
+  ],
+  layers[0],
+  layers[4],
+  layers[3],
+  layers[1],
+  layers[2],
+  layers[5],
+  [
+    "Human review",
+    "A specialist reads the checked draft and decides whether to offer a replacement. Until then, the draft stays private.",
+    "Bind approval to an exact draft version. If anything changes, require a new decision.",
+  ],
+  [
+    "Output",
+    "The customer gets the approved reply. Shipping a replacement is a separate action with its own permission check.",
+    "Log the delivery receipt and close the task. Treat fulfillment as a separate, authorized transaction.",
+  ],
+];
+const icons = [
+  Mail,
+  BrainCircuit,
+  Route,
+  ShieldCheck,
+  Database,
+  NotebookTabs,
+  CheckCheck,
+  UserRound,
+  Send,
+];
+const transfers = [
+  "Send the objective to the model",
+  "Propose a lookup to the coordinator",
+  "Check access before calling a tool",
+  "Allow a read-only shipment lookup",
+  "Keep the result with the ticket",
+  "Compare the draft with the facts",
+  "Pass exceptions to a specialist",
+  "Send only the approved version",
+  "Record the outcome",
+];
 export function Explorer() {
-  const [index, select] = useState(0);
-  const [title, body] = layers[index];
+  const [index, choose] = useState(0);
+  const [title, body, tech] = nodes[index];
   return (
-    <>
-      <div className="explorer">
-        <div role="group" aria-label="Architecture layers" className="layers">
-          {layers.map(([name], i) => (
-            <InteractiveButton key={name} aria-pressed={i === index} onClick={() => select(i)}>
-              <span className="mono">{number(i)}</span>
-              {name}
-              <ArrowUpRight />
-            </InteractiveButton>
-          ))}
-        </div>
-        <div className="layerText" aria-live="polite">
-          <svg viewBox="0 0 320 220" aria-hidden="true">
-            {layers
-              .map(([name], i) => (
-                <g
-                  key={name}
-                  className={i === index ? "activePlane" : ""}
-                  transform={"translate(0 " + (i * 24 + 4) + ")"}
-                >
-                  <path d="M40 42L160 0 280 42 280 50 160 93 40 50Z" />
-                  <path d="M40 42L160 85 280 42M160 85V93" fill="none" />
-                </g>
-              ))
-              .reverse()}
-          </svg>
-          <div className="enter" key={title}>
-            <h3>{title}</h3>
-            <p>{body}</p>
-          </div>
-        </div>
+    <section id="architecture" aria-label="Interactive architecture" className="architecture">
+      <div className="drawing">
+        <Choices
+          className="network"
+          label="Software architecture"
+          items={nodes.map((n) => n[0])}
+          value={index}
+          select={choose}
+          render={(name, i) => {
+            const Icon = icons[i],
+              Arrow = i === 2 || i === 5 ? ArrowDown : i === 3 || i === 4 ? ArrowLeft : ArrowRight;
+            return (
+              <>
+                <span>
+                  <Icon />
+                  {name}
+                </span>
+                {i < 8 && <Arrow className="direction" />}
+              </>
+            );
+          }}
+        />
       </div>
-      <details className="technical">
-        <summary>
-          Explore the technical architecture
-          <ChevronDown />
-        </summary>
-        {layers.map(([name, , detail]) => (
-          <div key={name}>
-            <h3>{name}</h3>
-            <p>{detail}</p>
-          </div>
-        ))}
-      </details>
-    </>
+      <div className="inspect">
+        <div aria-live="polite" className="fade" key={index}>
+          <p className="mono">Support example · {number(index)} / 09</p>
+          <h2>{title}</h2>
+          <p>{body}</p>
+          <p className="transfer">
+            <ArrowRight />
+            {transfers[index]}
+          </p>
+        </div>
+        <details>
+          <summary>
+            Technical notes
+            <ChevronDown />
+          </summary>
+          <p>{tech}</p>
+        </details>
+      </div>
+    </section>
   );
 }
-
-export function Catalogue() {
-  const category = useSearchParams().get("service");
+const cases = [
+  ["Invoice received", "Compare totals", "Flag a mismatch"],
+  ["Parcel delayed", "Check tracking", "Review a reply"],
+  ["Policy question", "Find a source", "Cite the policy"],
+  ["New employee", "Check approvals", "Create an account"],
+];
+export function Workflows() {
+  const [c, set] = useState(0);
   return (
-    <ServiceIndex
-      key={category}
-      full
-      initial={Math.max(
-        0,
-        services.findIndex((s) => s.title === category),
-      )}
-    />
-  );
-}
-export function ServiceIndex({ full = false, initial = 0 }) {
-  const [active, setActive] = useState<number | null>(initial);
-  return (
-    <div className="services">
-      {services.map((service, i) => {
-        const selected = active === i;
-        return (
-          <div className="service" key={service.title}>
-            <h3>
-              <InteractiveButton
-                aria-expanded={selected}
-                aria-controls={"service-" + i}
-                onClick={() => setActive(selected ? null : i)}
-              >
-                <span className="mono">{number(i)}</span>
-                {service.title}
-                {selected ? <Minus /> : <Plus />}
-              </InteractiveButton>
-            </h3>
-            <div className="reveal" inert={!selected} id={"service-" + i}>
-              <div>
-                <div className="serviceBody">
-                  {full ? (
-                    <>
-                      <p>{service.problem}</p>
-                      <p>{service.build}</p>
-                      <dl>
-                        <dt>Useful for</dt>
-                        <dd>{service.audience}</dd>
-                        <dt>Connects to</dt>
-                        <dd>{service.systems}</dd>
-                      </dl>
-                    </>
-                  ) : (
-                    <p>{service.intro}</p>
-                  )}
-                  <p>
-                    <strong>Example</strong> {service.example}
-                  </p>
-                  {full ? (
-                    <CTA label="Discuss this service" service={service.title} />
-                  ) : (
-                    <TextLink
-                      href={
-                        i === 0
-                          ? "/agent-harnesses/"
-                          : "/capabilities/?service=" + encodeURIComponent(service.title)
-                      }
-                    >
-                      {i === 0 ? "How harnesses work" : "Explore this capability"}
-                    </TextLink>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        );
-      })}
+    <div className="workflows">
+      <Choices
+        className="caseList"
+        label="Illustrative workflows"
+        items={examples.map((v) => v[0])}
+        value={c}
+        select={set}
+      />
+      <div className="caseExample fade" aria-live="polite" key={c}>
+        <ol>
+          {cases[c].map((v, i) => (
+            <li key={v}>
+              {i > 0 && <ArrowRight />}
+              {v}
+            </li>
+          ))}
+        </ol>
+        <p>{examples[c][1]}</p>
+      </div>
     </div>
   );
 }

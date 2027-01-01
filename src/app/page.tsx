@@ -1,146 +1,104 @@
-import { CTA, Closing, Kicker, TextLink } from "@/components/shared";
-import { Assembly } from "@/components/Assembly";
+import { CTA, TextLink } from "@/components/shared";
+import { Crossing } from "@/components/Assembly";
 import { Simulator } from "@/components/Simulator";
-import { ServiceIndex } from "@/components/Explorer";
-import { Process } from "@/components/Process";
-import { ArrowDown, Check, Database, FileText, UserRound, Mail, Settings2, Search } from "lucide-react";
+import { services, phases } from "@/content";
+import { ArrowUpRight, ArrowDownRight } from "lucide-react";
 import { meta } from "@/meta";
 
 export const metadata = meta(
   "/",
   "Fortytude Consulting | Software & AI Engineering",
-  "Fortytude builds custom software and agent harnesses. See how AI models work with tools, business rules and human review.",
+  "We build custom software and agent harnesses that connect AI to the tools, rules and decisions behind your work.",
 );
 export default function Home() {
   return (
     <>
-      <div className="wrap hero">
-        <div className="heroCopy">
-          <Kicker>Software &amp; AI engineering</Kicker>
+      <div className="hero">
+        <div className="heroCopy wrap">
           <h1>
-            <span>Intelligence</span> <span>is only the</span>{" "}
-            <span>
-              beginning<i>.</i>
-            </span>
+            Software that turns
+            <br /> intelligence <em>into action.</em>
           </h1>
-          <p className="lead">
-            Fortytude builds custom software and agent harnesses that turn AI models into dependable
-            systems.
+          <p>
+            We build custom software and agent harnesses that connect AI to the tools, rules and
+            decisions behind your work.
           </p>
           <div className="actions">
-            <CTA />
+            <CTA label="Discuss your project" />
             <TextLink href="/agent-harnesses/">Explore agent harnesses</TextLink>
           </div>
         </div>
-        <Assembly />
-        <a className="scroll mono" href="#harness">
-          <ArrowDown size={17} />
-          Scroll to explore
-        </a>
+        <Crossing />
       </div>
-      <section id="harness" className="wrap section split problem">
+      <section id="harness" className="wrap chapter question">
         <div>
-          <Kicker>The role of a harness</Kicker>
-          <h2>From an answer to an action.</h2>
+          <ArrowDownRight size={36} />
+          <h2>
+            Can a chatbot replace a <em>missing parcel?</em>
+          </h2>
+        </div>
+        <div>
           <p className="lead">
-            A model can write a reply about a late delivery. To find out where the parcel is, it needs
-            access to the carrier.
+            It can write a sympathetic reply. It still needs to find the order, check the carrier and
+            know who can approve a replacement.
           </p>
           <p>
-            An <strong>agent harness</strong> is the software around the model. It connects tools, keeps
-            track of facts, enforces rules and checks the work.
+            An <strong>agent harness</strong> is the software around an AI model that coordinates those
+            steps. It gives the model access to the right tools, keeps the facts together and sets limits
+            on what it can do.
           </p>
         </div>
-        <div className="compare">
-          <div>
-            <span className="mono">Model alone</span>
-            <div className="chain isolated">
-              <Mail />
-              <i />
-              <span>Model</span>
-              <i />
-              <FileText />
-            </div>
-            <p>A plausible reply with no shipment data.</p>
-          </div>
-          <div>
-            <span className="mono">Model with a harness</span>
-            <div className="chain">
-              <Mail />
-              <i />
-              <span>Model</span>
-              <i />
-              <Database />
-              <i />
-              <Check />
-              <i />
-              <UserRound />
-            </div>
-            <p>A draft based on tracking data, ready for review.</p>
-          </div>
-        </div>
       </section>
-      <section className="dark section" id="simulation">
+      <section className="forest" id="simulation">
         <div className="wrap">
-          <Kicker>Illustrative simulation</Kicker>
-          <h2>Follow a support request.</h2>
-          <p className="lead">
-            Step through a late delivery query. No live agent or customer data is involved.
-          </p>
+          <div className="studioIntro">
+            <h2>Follow the request.</h2>
+            <p>Illustrative simulation · Fictional data</p>
+          </div>
           <Simulator />
-          <TextLink href="/agent-harnesses/">Explore the architecture</TextLink>
+          <TextLink href="/agent-harnesses/#architecture">See how the parts connect</TextLink>
         </div>
       </section>
-      <section className="wrap section split outcomes">
-        <div>
-          <Kicker>Potential outcomes</Kicker>
-          <h2>Where it helps.</h2>
-        </div>
-        <div>
-          {(
-            [
-              [
-                Settings2,
-                "Less manual entry",
-                "Move invoice details into a purchase ledger and leave exceptions for the finance team.",
-              ],
-              [
-                Search,
-                "Answers with evidence",
-                "Search approved records and show the source alongside a suggested answer.",
-              ],
-              [
-                UserRound,
-                "Control over decisions",
-                "Prepare a refund request automatically and require a person to approve the payment.",
-              ],
-            ] as const
-          ).map(([Icon, title, body]) => (
-            <div key={title}>
-              <Icon />
-              <div>
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </div>
-            </div>
+      <section className="wrap practice chapter">
+        <h2>
+          Beyond <em>the model.</em>
+        </h2>
+        <p className="lead">
+          Sometimes the right tool is a simpler application, a reliable API or a better way to share
+          data.
+        </p>
+        <div className="serviceLinks">
+          {services.map((s) => (
+            <a key={s.title} href={"/capabilities/?service=" + encodeURIComponent(s.title)}>
+              {s.title}
+              <ArrowUpRight />
+            </a>
           ))}
         </div>
       </section>
-      <section className="wrap section split ruled">
+      <section className="wrap together">
         <div>
-          <Kicker>Capabilities</Kicker>
-          <h2>What we build.</h2>
-          <TextLink href="/capabilities/">All capabilities</TextLink>
+          <h2>
+            How we could <em>work together.</em>
+          </h2>
+          <p>
+            Start with a task your team knows well. Agree on what success looks like, then test a small
+            working version together.
+          </p>
+          <TextLink href="/approach/">Explore the proposed approach</TextLink>
         </div>
-        <ServiceIndex />
+        <ol>
+          {phases.map(([name, description], i) => (
+            <li key={name}>
+              <a href={"/approach/#phase-" + i}>
+                <strong>{name}</strong>
+                <span>{description}</span>
+                <ArrowUpRight size={18} />
+              </a>
+            </li>
+          ))}
+        </ol>
       </section>
-      <section className="wrap section ruled">
-        <Kicker>Proposed approach</Kicker>
-        <h2>How we could work together.</h2>
-        <Process />
-        <TextLink href="/approach/">Explore the approach</TextLink>
-      </section>
-      <Closing />
     </>
   );
 }

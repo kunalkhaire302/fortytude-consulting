@@ -17,4 +17,5 @@ def line(text,size,y,weight,spacing):
         x+=scale*g.width+spacing
     print(text,x)
     return pen.getCommands()
-Path('scripts/wordmark.path').write_text(line('Fortytude',26,21,695,-1.16)+line('CONSULTING',9,37.5,575,3.13))
+Path('scripts/wordmark.path').write_text(line('Fortytude',26,21,675,-1.08)+line('CONSULTING',9.5,37.1,615,3.62))
+

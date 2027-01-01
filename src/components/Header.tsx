@@ -58,7 +58,7 @@ export function Header() {
           </summary>
         </details>
         <nav aria-label="Main" id="menu">
-          {links.map(([href, title]) => (
+          {links.slice(0, 3).map(([href, title]) => (
             <a
               key={href}
               aria-current={path.replace(/\/$/, "") === href.slice(0, -1) ? "page" : undefined}
@@ -67,7 +67,7 @@ export function Header() {
               {title}
             </a>
           ))}
-          <CTA dark label="Discuss a project" />
+          <CTA current={path.startsWith("/contact")} />
         </nav>
       </div>
     </header>

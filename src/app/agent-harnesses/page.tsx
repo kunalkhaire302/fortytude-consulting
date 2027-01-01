@@ -1,51 +1,44 @@
-import { Intro, Closing, Kicker, TextLink, number } from "@/components/shared";
-import { Explorer } from "@/components/Explorer";
-import { examples } from "@/content";
+import { Explorer, Workflows } from "@/components/Explorer";
+import { TextLink } from "@/components/shared";
 import { meta } from "@/meta";
 export const metadata = meta(
   "/agent-harnesses/",
   "Agent Harnesses",
-  "Explore the software around an AI model. Learn how tools, memory, rules, orchestration and review support a real workflow.",
+  "Follow a request through an AI model, business software, permission checks and human review. Inspect technical details at each step.",
 );
 export default function Harnesses() {
   return (
     <>
-      <Intro label="Agent harnesses" title="What surrounds the model?">
-        An AI model can suggest a reply. An agent harness is the software that lets it look up facts,
-        follow your rules and prepare a response someone can check.
-      </Intro>
-      <section className="wrap section ruled">
-        <Kicker>System architecture</Kicker>
-        <h2>Six parts of a working system.</h2>
+      <div className="wrap lesson">
+        <h1>
+          What’s an <em>agent harness?</em>
+        </h1>
         <p className="lead">
-          Tools connect to your software. Memory holds facts for the task. Rules limit access,
-          orchestration coordinates the steps, and verification catches problems before a person signs
-          off.
+          It’s the software around an AI model that lets it use tools, remember relevant facts and follow
+          your rules. Select a step to see how a support request moves through the system.
         </p>
         <Explorer />
-        <TextLink href="/#simulation">Try the support simulation</TextLink>
-      </section>
-      <section className="dark section">
-        <div className="wrap split">
-          <div>
-            <Kicker>Illustrative workflows</Kicker>
-            <h2>One pattern, different tasks.</h2>
-          </div>
-          <div className="examples">
-            {examples.map(([title, body], i) => (
-              <div key={title}>
-                <span className="mono">{number(i)}</span>
-                <div>
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                </div>
-              </div>
-            ))}
-            <TextLink href="/approach/">See the engineering approach</TextLink>
-          </div>
+        <details className="plain">
+          <summary>Read the whole path in plain language</summary>
+          <p>
+            A model can propose a reply, but it cannot tell where a parcel is on its own. The coordinator
+            takes its proposed lookup, checks permissions and calls the carrier. Task memory keeps the
+            result with the right order. Verification compares the draft with the evidence. A specialist
+            approves or edits it before the system sends a reply.
+          </p>
+        </details>
+        <TextLink href="/#simulation">Run the support example</TextLink>
+      </div>
+      <section className="sage">
+        <div className="wrap chapter">
+          <h2>
+            Where else could this <em>help?</em>
+          </h2>
+          <p>Explore four illustrative workflows.</p>
+          <Workflows />
+          <TextLink href="/approach/">How a project could unfold</TextLink>
         </div>
       </section>
-      <Closing title="Which task could use a harness?" />
     </>
   );
 }

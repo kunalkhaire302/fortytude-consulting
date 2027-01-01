@@ -1,31 +1,41 @@
 import React from "react";
 import { it, expect, afterEach } from "vitest";
-import { render, cleanup, fireEvent, screen } from "@testing-library/react";
+import { render, cleanup, fireEvent, screen, waitFor } from "@testing-library/react";
 import { Simulator } from "../../src/components/Simulator";
-import { Explorer, ServiceIndex } from "../../src/components/Explorer";
+import { Explorer } from "../../src/components/Explorer";
+import { Crossing } from "../../src/components/Assembly";
 import { Inquiry } from "../../src/components/Inquiry";
 afterEach(cleanup);
-it("allows direct access to the last stage without sending a reply", () => {
+it("shows the checked draft without issuing a replacement", () => {
   render(<Simulator />);
-  fireEvent.click(screen.getByText("Review"));
-  expect(screen.getByText(/Awaiting human review/)).toBeTruthy();
+  fireEvent.click(screen.getByRole("radio", { name: "Review" }));
+  expect(screen.getByText(/Verified · Human approval required/, { selector: "strong" })).toBeTruthy();
   expect(screen.getByLabelText("Next step").hasAttribute("disabled")).toBe(true);
 });
-it("presents each selected architecture layer", () => {
+it("exposes exclusive architecture choices", () => {
   render(<Explorer />);
-  fireEvent.click(screen.getByRole("button", { name: /Memory/ }));
+  const memory = screen.getByRole("radio", { name: "Memory" });
+  fireEvent.click(memory);
   expect(screen.getByText(/Keeps relevant facts/)).toBeTruthy();
+  expect(screen.getAllByRole("radio", { checked: true })).toEqual([memory]);
 });
-it("collapses the active service", () => {
-  render(<ServiceIndex />);
-  const button = screen.getByRole("button", { name: /Agent harness engineering/ });
+it("toggles an illustration annotation and supports Escape", () => {
+  render(<Crossing />);
+  const button = screen.getByRole("button", { name: "Request" });
   fireEvent.click(button);
+  expect(button.getAttribute("aria-expanded")).toBe("true");
+  fireEvent.keyDown(button, { key: "Escape" });
   expect(button.getAttribute("aria-expanded")).toBe("false");
 });
-it("accepts a preselected service and focuses the first error", () => {
+it("accepts a preselected service and focuses the first error", async () => {
+  HTMLElement.prototype.scrollIntoView = () => {};
   render(<Inquiry category="Workflow automation" />);
   expect((screen.getByRole("combobox") as HTMLSelectElement).value).toBe("Workflow automation");
   fireEvent.click(screen.getByText("Preview inquiry"));
   expect(screen.getAllByRole("alert")).toHaveLength(3);
-  expect(document.activeElement?.id).toBe("name");
+  await waitFor(() => expect(document.activeElement?.id).toBe("description"));
+});
+it("rejects unknown service parameters", () => {
+  render(<Inquiry category="unlisted" />);
+  expect((screen.getByRole("combobox") as HTMLSelectElement).value).toBe("");
 });

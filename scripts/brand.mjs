@@ -2,17 +2,23 @@ import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from "node:fs";
 import sharp from "sharp";
 const f = '<path d="M8 2H40L34 12H2ZM2 16H31L25 26H13V38H2Z"/>';
 const mark = '<path d="' + readFileSync("scripts/wordmark.path", "utf8").trim() + '"/>';
-const logo = f + '<g transform="translate(47 0)">' + mark + "</g>";
+const logo =
+  '<g transform="translate(1.5 1.5) scale(.93)">' +
+  f +
+  "</g>" +
+  '<g transform="translate(48 0)">' +
+  mark +
+  "</g>";
 for (const dir of ["public/brand", "deliverables/branding"]) mkdirSync(dir, { recursive: true });
-for (const [name, w, body, fg = "#131512", bg = ""] of [
+for (const [name, w, body, fg = "#1b332b", bg = ""] of [
   ["symbol", 42, f],
   ["wordmark", 120, mark],
-  ["primary", 167, logo],
-  ["monochrome", 167, logo, "black"],
-  ["on-light", 167, logo, "#131512", "#f7f8f4"],
-  ["on-dark", 167, logo, "#f7f8f4", "#131512"],
-  ["reverse", 167, logo, "white"],
-  ["favicon", 42, '<g transform="translate(3 3) scale(.85)">' + f + "</g>", "#131512", "#c0fa50"],
+  ["primary", 170, logo],
+  ["monochrome", 170, logo, "black"],
+  ["on-light", 170, logo, "#1b332b", "#f8f6ef"],
+  ["on-dark", 170, logo, "#f8f6ef", "#1b332b"],
+  ["reverse", 170, logo, "white"],
+  ["favicon", 42, '<g transform="translate(3 3) scale(.85)">' + f + "</g>", "#1b332b", "#ccdeac"],
 ]) {
   const svg =
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' +

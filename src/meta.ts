@@ -20,7 +20,7 @@ export function meta(path: string, title: string, description: string): Metadata
           url: "/images/social.png",
           width: 1200,
           height: 630,
-          alt: "Fortytude Consulting engineering assembly",
+          alt: "Fortytude Consulting above an illustrated viaduct crossing a mountain valley",
         },
       ],
     },

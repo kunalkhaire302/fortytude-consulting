@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-
 import "@fontsource-variable/geist/index.css";
+import "@fontsource-variable/newsreader/wght-italic.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import "./site.css";
+import "./sections.css";
 import { Header } from "@/components/Header";
-import { Brand } from "@/components/shared";
+import { Brand, CTA, Span } from "@/components/shared";
 import { links } from "@/content";
 import { origin } from "@/meta";
-
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
   title: {
@@ -29,10 +29,19 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </main>
         <footer>
           <div className="wrap">
+            <div className="invitation">
+              <div>
+                <h2>
+                  What would you like <em>to build?</em>
+                </h2>
+                <CTA />
+              </div>
+              <Span />
+            </div>
             <div className="foot">
               <div>
-                <Brand reverse />
-                <p>Software engineering and AI consulting.</p>
+                <Brand />
+                <p>Custom software and AI engineering.</p>
               </div>
               <nav aria-label="Footer">
                 {links.map(([href, title]) => (
@@ -41,8 +50,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   </a>
                 ))}
               </nav>
+              <small>© {new Date().getFullYear()} Fortytude Consulting</small>
             </div>
-            <small>© {new Date().getFullYear()} Fortytude Consulting</small>
           </div>
         </footer>
       </body>
