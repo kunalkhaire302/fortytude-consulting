@@ -17,6 +17,7 @@ test("scrub both ways, restore a mid-page reload and resize to landscape", async
     }, y);
   }
   const initial = await scrub(0);
+  await expect(page.locator(".circuit li").first()).toHaveCSS("opacity","1");
   const mid = await scrub(340);
   const end = await scrub(850);
   expect(end).toBeGreaterThan(initial + 40);

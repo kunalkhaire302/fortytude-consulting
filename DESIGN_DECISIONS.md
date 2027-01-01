@@ -4,7 +4,7 @@ The [previous opening](deliverables/v2/after/hero.png) gave the headline, suppor
 
 The animated envelope connects the customer's message to the handoff illustrated on Contact. Its path continues through order 482. The four outcomes remain readable at every scroll position. At the desk, a two-ended trace distinguishes a carrier lookup from saved context, policy enforcement and approval. Read the [storyboard](MOTION_DESIGN.md) for timing and fallbacks.
 
-On phones a labeled selector and a short trace replace the nine-node diagram. All nine choices remain available. In Capabilities the problem appears above the sample, so readers know what to look for. In Approach the five-part meter tracks the changing schedule. The project objective now describes its minimum length before validation.
+On phones a labeled selector and a short trace replace the nine-node diagram. All nine choices remain available. A fourfold CPU slowdown exposed a timing gap between changing a service and following its link. The selector and contact URL now read one synchronous snapshot of the query string. In Capabilities the problem appears above the sample, so readers know what to look for. In Approach the five-part meter tracks the changing schedule. The project objective now describes its minimum length before validation.
 
 ## Why a crossing?
 

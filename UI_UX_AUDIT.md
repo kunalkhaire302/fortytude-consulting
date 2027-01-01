@@ -12,6 +12,13 @@ The [archived screens](deliverables/v2/after/) cover every route at 1440, 768 an
 |Medium · form|[Errors](deliverables/v2/interactions/validation.png)|The minimum length appears only after a failed attempt.|Show guidance before typing and group the preview actions.|Implemented · [focus and guidance](deliverables/interactions/validation.png)|
 |Medium · navigation and footer|[Menu](deliverables/v2/interactions/menu.png) and [closing](deliverables/v2/sections/footer.png)|Uniform pills, abrupt disclosure and a static closing drawing weaken continuity.|Keep the legible F and active links. Differentiate actions, animate menu and resolve the route.|Implemented · [menu](deliverables/interactions/menu.png) and [closing](deliverables/motion/1366-footer-2.png)|
 
+### Final regressions
+
+|Priority|Evidence and impact|Correction and verification|
+|---|---|---|
+|High|[Service picker](deliverables/mobile/capabilities.png) · At fourfold CPU throttling the selected service and contact URL could briefly disagree.|Implemented a synchronous URL subscription. The test checks the URL after the change event and opens Contact.|
+|High|[Order checks](deliverables/motion/390-circuit-1.png) · The animated start state diluted text contrast. Lighthouse measured 3.32 and 2.98 to 1.|Removed opacity changes from moving copy and added an opacity assertion. See the [final measurement](TEST_REPORT.md).|
+
 ## Three review passes
 
 1. Composition. Compared the V2 screens with the new opening, shortened the order caption and reduced unused space below the simulator record. Kept the bridge and letter because the request connects them.
