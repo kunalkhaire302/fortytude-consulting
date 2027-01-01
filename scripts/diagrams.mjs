@@ -169,31 +169,21 @@ for (const [cx, y, w] of [
     text(x, y, label, size, weight, color) +
     "</g>";
   wire +=
-    center(cx, y, "Software that turns", small ? 29 : 42, 700) +
-    center(
-      cx,
-      y + (small ? 35 : 49),
-      "intelligence into action.",
-      small ? 29 : 42,
-      700,
+    text(cx - (small ? 154 : 390), y, "Intelligence,", small ? 36 : 64, 700) +
+    text(
+      cx - (small ? 129 : 352),
+      y + (small ? 39 : 70),
+      "engineered.",
+      small ? 36 : 64,
+      400,
     );
-  wire += center(
-    cx,
-    y + 94,
-    "Custom software and agent harnesses",
-    small ? 17 : 22,
-  );
-  const bx = small ? cx : cx - 116;
+  const bx = small ? cx : cx + 204;
+  const by = small ? y + 94 : y + 2;
   wire +=
-    rect(bx - 96, y + 123, 192, 50, ink) +
-    center(bx, y + 155, "Discuss your project", 17, 700, paper);
-  wire += center(
-    small ? cx : cx + 120,
-    y + (small ? 209 : 155),
-    "Explore agent harnesses",
-    17,
-    700,
-  );
+    center(bx, by, "Custom software and agent harnesses", small ? 17 : 18) +
+    rect(bx - 96, by + 19, 192, 48, ink) +
+    center(bx, by + 50, "Discuss your project", 17, 700, paper) +
+    center(bx, by + 96, "Explore agent harnesses", 17);
   const dy = small ? y + 290 : y + 245;
   const step = small ? 120 : 266;
   wire += path("M" + (cx - w / 2 + 10) + " " + dy + "h" + (w - 20), "#a63e20");
@@ -230,6 +220,6 @@ for (const [cx, y, w] of [
 await board(
   "layouts",
   "Homepage wireframes",
-  "A centered offer, a choice of two paths and an annotated panorama. The phone crop keeps all three stops.",
+  "An offset headline and direct consultation path sit above the crossing. Phones keep all three stops.",
   wire,
 );

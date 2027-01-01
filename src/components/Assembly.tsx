@@ -46,6 +46,13 @@ export function Crossing() {
       </picture>
       <div className="crossRoute">
         <i aria-hidden="true" />
+        <span className="dispatch" aria-hidden="true">
+          <svg viewBox="0 0 38 26" fill="none" width="38" height="26">
+            <path d="M2 2H36V24H2Z" fill="var(--paper)" stroke="currentColor" />
+            <path d="M2 24L15 11M36 24L23 11M2 2L19 15L36 2" stroke="currentColor" />
+            <circle cx="19" cy="14" r="3" fill="var(--burn)" />
+          </svg>
+        </span>
         {stops.map(([name, info], i) => (
           <div key={name} className="stop">
             <InteractiveButton
@@ -62,6 +69,7 @@ export function Crossing() {
           </div>
         ))}
       </div>
+      <div aria-hidden="true" className="dropLine" />
     </figure>
   );
 }

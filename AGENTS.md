@@ -10,7 +10,7 @@
 - For visual changes run npm run preview and python scripts/screens.py. Check 320–1920px, keyboard focus, expanded states and reduced motion. Update the QA report with actual results.
 - Keep the bridge annotations in HTML. Run node scripts/art.mjs when changing artwork, npm run brand for the logo and node scripts/diagrams.mjs for the handoff boards. Keep the phone crop centered on the deck.
 - Preserve /capabilities/?service= and /contact/?service= links and the #phase-0 through #phase-4 fragments. Check history, first invalid focus, optional fields, edit and copy.
-- Capture V2 work in deliverables/after, deliverables/mobile and deliverables/interactions. Preserve deliverables/before as the V1 record.
+- Read MOTION_DESIGN.md and keep the native view timelines reversible. Run python scripts/states.py deliverables/motion after building. Preserve deliverables/v2 as the previous review. Capture current work in deliverables/after, deliverables/mobile and deliverables/interactions. Preserve deliverables/before as the V1 record.
 - Production follows main on Vercel. Push only when publication is intended. Run python scripts/verify.py after a production release.
 
 <!-- BEGIN:nextjs-agent-rules -->

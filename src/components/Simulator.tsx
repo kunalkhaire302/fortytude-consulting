@@ -20,6 +20,15 @@ import {
 import { stages } from "@/content";
 import { Choices } from "./Choices";
 import { InteractiveButton } from "./InteractiveButton";
+const handoffs = [
+  ["Inbox", "Order 482"],
+  ["AI model", "Carrier lookup"],
+  ["Carrier API", "Delayed"],
+  ["Task memory", "Date retained"],
+  ["Policy check", "Shipping blocked"],
+  ["Draft saved", "Awaiting checks"],
+  ["Facts matched", "Human review"],
+];
 const icons = [Mail, Route, Truck, Bookmark, LockKeyhole, FilePenLine, UserRoundCheck];
 export function Simulator() {
   const [step, setStep] = useState(0);
@@ -111,6 +120,13 @@ export function Simulator() {
               <h3>{title}</h3>
               <p>{description}</p>
             </div>
+            <div className="handoff" key={step}>
+              <span>{handoffs[step][0]}</span>
+              <i aria-hidden="true">
+                <ArrowRight />
+              </i>
+              <strong>{handoffs[step][1]}</strong>
+            </div>
             <div className="record">
               <div className="facts">
                 <span>Ticket 014</span>
@@ -136,7 +152,7 @@ export function Simulator() {
               <p className="fade" key={result}>
                 {step === last ? stages[5][2] : result}
               </p>
-              {step < 5 && (
+              {step < 4 && (
                 <div className="shipment">
                   <span>
                     <Package />
@@ -153,6 +169,12 @@ export function Simulator() {
                     {step >= 2 ? "Tomorrow" : "ETA unknown"}
                   </span>
                 </div>
+              )}
+              {step === 4 && (
+                <strong className="approval">
+                  <LockKeyhole />
+                  Replacement on hold
+                </strong>
               )}
               {step === last && (
                 <strong className="approval">

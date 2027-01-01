@@ -1,5 +1,5 @@
 "use client";
-import { useSearchParams } from "next/navigation";
+import { useSyncExternalStore } from "react";
 import { services } from "@/content";
 import { CTA } from "./shared";
 import {
@@ -126,8 +126,28 @@ function Sample({ i }: { i: number }) {
     </div>
   );
 }
+function subscribe(notify: () => void) {
+  window.addEventListener("popstate", notify);
+  window.addEventListener("servicechange", notify);
+  return () => {
+    window.removeEventListener("popstate", notify);
+    window.removeEventListener("servicechange", notify);
+  };
+}
 export function Catalogue() {
-  const query = useSearchParams().get("service");
+  // Keep the link and native select in the same synchronous render, even under CPU throttling.
+  const search = useSyncExternalStore(
+    subscribe,
+    () => window.location.search,
+    () => null,
+  );
+  if (search === null)
+    return (
+      <div role="status" className="pending">
+        Opening the service index…
+      </div>
+    );
+  const query = new URLSearchParams(search).get("service");
   const active = Math.max(
     0,
     services.findIndex((s) => s.title === query),
@@ -135,6 +155,7 @@ export function Catalogue() {
   const service = services[active];
   function select(index: number) {
     window.history.pushState(null, "", "?service=" + encodeURIComponent(services[index].title));
+    window.dispatchEvent(new Event("servicechange"));
   }
   return (
     <div className="catGrid">
@@ -168,9 +189,9 @@ export function Catalogue() {
         </label>
       </div>
       <section className="serviceView fade" key={active} aria-label="Selected service">
-        <Sample i={active} />
         <h2 aria-live="polite">{service.title}</h2>
         <p className="lead">{service.problem}</p>
+        <Sample i={active} />
         <p>{service.build}</p>
         <dl>
           {[

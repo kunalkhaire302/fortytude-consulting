@@ -8,15 +8,17 @@ A five-page internship design project for a software consultancy. Follow a ficti
 
 ## Design rationale
 
+**Intelligence, engineered.**
+
 Imagine asking a support assistant to replace a missing parcel. It can write a reassuring answer right away. But has it checked the carrier? Can it authorize a replacement? Those two questions explain why a business might hire Fortytude better than a list of model features.
 
 I designed the site for three people who might arrive at that decision differently. A founder needs to recognize a business problem quickly. An engineering lead wants to see how the system handles permissions and errors. A product owner may simply need a better scheduling tool. The homepage offers a short explanation and two immediate paths. The main navigation also takes someone with a conventional software project straight to Capabilities.
 
-The first version's exploded illustration made the subject look like equipment. Its service accordions also moved choices away when someone opened a description. In the redesign, a person can follow a request across a viaduct, pause at the harness and see where human review enters. That crossing gives the site a visual identity and provides a short explanation for readers who never run the simulation.
+The first version's exploded illustration made the subject look like equipment. Its service accordions also moved choices away when someone opened a description. The next version introduced a bridge, but its animation finished on a timer and the explanation started over below it. In the final opening I split the large statement from the smaller offer, leaving both actions available immediately. A person can follow a request across a viaduct, pause at the harness and see where human review enters. That crossing gives the site a visual identity and provides a short explanation for readers who never run the simulation.
 
 I kept the angled F because its silhouette works at small sizes. I adjusted its weight against the wordmark and picked up its long horizontal strokes in the bridge. Warm paper and dark pine give the artwork room to show fine lines. Rust marks the path across the valley. Pale green picks out a selection or a piece of evidence. Geist keeps the reading and interface text quiet, Newsreader italic gives the customer's voice a different texture, and IBM Plex Mono helps separate a stage count from the story.
 
-The homepage simulation follows one ticket. A carrier lookup changes the expected date from unknown to tomorrow. The date stays with the ticket as permission checks narrow the next action to a draft. The final step shows the actual words a specialist would review. Visitors can replay any part or read the entire example at once. The Agent Harnesses page goes deeper with a connected architecture and optional engineering notes.
+As the reader scrolls, an envelope crosses the valley. The line branches into four checks for one order. Scroll back and the sequence reverses. With motion reduced, those relationships appear fully drawn. The homepage simulation follows the same ticket. A carrier lookup changes the expected date from unknown to tomorrow. The date stays with the ticket as permission checks narrow the next action to a draft. The final step shows the actual words a specialist would review. Visitors can replay any part or read the entire example at once. The Agent Harnesses page goes deeper with a connected architecture and optional engineering notes. At phone widths a picker and adjacent steps replace a grid whose labels were too small.
 
 Capabilities pairs a stable index with six different working examples. The selected service carries into Contact. Approach takes one scheduling conflict through five proposed phases so a buyer can see what decisions and deliverables to expect. Four required fields keep the brief short. Someone who needs to ask a colleague about budget can come back to that question later in the same session.
 
@@ -24,7 +26,7 @@ There are no invented clients, testimonials, performance promises or contact det
 
 ## Submission materials
 
-[Before](deliverables/before/) · [After](deliverables/after/) · [Mobile views](deliverables/mobile/) · [Interaction states](deliverables/interactions/) · [Original illustrations](deliverables/artwork/) · [Logo and font licenses](deliverables/branding/)
+[Original](deliverables/before/) · [Previous version](deliverables/v2/) · [Motion storyboard](MOTION_DESIGN.md) · [Scroll sequences](deliverables/motion/) · [After](deliverables/after/) · [Mobile views](deliverables/mobile/) · [Interaction states](deliverables/interactions/) · [Original illustrations](deliverables/artwork/) · [Logo and font licenses](deliverables/branding/)
 
 [Audit and concept comparison](UI_UX_AUDIT.md) · [Design decisions](DESIGN_DECISIONS.md) · [Design system](DESIGN_SYSTEM.md) · [Wireframes](deliverables/wireframes/layouts.png) · [Site map](deliverables/documentation/information-architecture.png) · [Journeys](deliverables/documentation/journeys.png)
 
@@ -52,6 +54,7 @@ Open [localhost on port 3000](http://localhost:3000). Production uses Next.js Ap
 |`node scripts/art.mjs`|Export responsive images and the social preview from the artwork directory|
 |`node scripts/diagrams.mjs`|Regenerate the project diagrams|
 |`python scripts/screens.py`|Capture screenshots with a running preview, Python Playwright and installed Chrome|
+|`python scripts/states.py deliverables/motion`|Capture the scroll sequences from the current export in a temporary local server|
 |`python scripts/verify.py`|Check the public site and repository in fresh Chrome contexts|
 
 If Chrome is absent, install it before browser tests. Python helpers are optional and use `python -m pip install playwright`. Set `TEST_URL` to exercise a different deployment. For reproducible metadata outside Vercel set `SITE_URL` to the full HTTPS origin without a trailing slash before building. Otherwise the build uses Vercel’s production hostname or the local preview origin.

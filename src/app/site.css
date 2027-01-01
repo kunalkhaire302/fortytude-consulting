@@ -655,13 +655,6 @@ body:has(.contact) .invitation {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .heroCopy,
-  .lesson > h1,
-  .catalogue > h1,
-  .prologue,
-  .welcome {
-    animation: enter var(--story) var(--ease);
-  }
   @supports (animation-timeline: view()) {
     .span {
       animation: enter linear both;
@@ -686,11 +679,11 @@ body:has(.contact) .invitation {
   .disclosure {
     display: block;
   }
-  .bar nav {
-    display: none;
-  }
   .bar .disclosure[open] + nav {
     display: flex;
+  }
+  .bar nav {
+    display: none;
     flex-direction: column;
     align-items: stretch;
     gap: 8px;

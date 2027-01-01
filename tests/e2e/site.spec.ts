@@ -36,7 +36,7 @@ test("desktop routes, history, shift to a compact header and hero annotations", 
   await page.getByText("Explore agent harnesses").click();
   await expect(page).toHaveURL(/agent-harnesses\/$/);
   await page.goBack();
-  await expect(page.locator("h1")).toContainText("Software");
+  await expect(page.locator("h1")).toContainText("Intelligence");
   await page.goForward();
   for (const route of routes.slice(1)) {
     await page.locator('header a[href="' + route + '"]').click();
@@ -280,7 +280,7 @@ test.describe("touch controls", () => {
     await page.getByLabel("Next step").tap();
     await expect(page.locator(".facts")).toContainText("Due tomorrow");
     await page.getByText("See how the parts connect").tap();
-    await page.locator(".network label").nth(3).tap();
+    await page.locator(".phonePath select").selectOption("3");
     await expect(page.locator(".inspect h2")).toHaveText("Rules");
     await page.goto("/approach/");
     await page.locator(".phaseText a").tap();

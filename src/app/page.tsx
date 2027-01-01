@@ -2,7 +2,7 @@ import { CTA, TextLink } from "@/components/shared";
 import { Crossing } from "@/components/Assembly";
 import { Simulator } from "@/components/Simulator";
 import { services, phases } from "@/content";
-import { ArrowUpRight, ArrowDownRight } from "lucide-react";
+import { ArrowUpRight, Database, NotebookTabs, ShieldCheck, FileCheck2 } from "lucide-react";
 import { meta } from "@/meta";
 
 export const metadata = meta(
@@ -16,23 +16,23 @@ export default function Home() {
       <div className="hero">
         <div className="heroCopy wrap">
           <h1>
-            Software that turns
-            <br /> intelligence <em>into action.</em>
+            Intelligence, <em>engineered.</em>
           </h1>
-          <p>
-            We build custom software and agent harnesses that connect AI to the tools, rules and
-            decisions behind your work.
-          </p>
-          <div className="actions">
-            <CTA label="Discuss your project" />
-            <TextLink href="/agent-harnesses/">Explore agent harnesses</TextLink>
+          <div className="offer">
+            <p>
+              We build custom software and agent harnesses that connect AI to your business systems and
+              keep people in control.
+            </p>
+            <div className="actions">
+              <CTA label="Discuss your project" />
+              <TextLink href="/agent-harnesses/">Explore agent harnesses</TextLink>
+            </div>
           </div>
         </div>
         <Crossing />
       </div>
       <section id="harness" className="wrap chapter question">
         <div>
-          <ArrowDownRight size={36} />
           <h2>
             Can a chatbot replace a <em>missing parcel?</em>
           </h2>
@@ -49,6 +49,28 @@ export default function Home() {
           </p>
         </div>
       </section>
+      <figure className="circuit wrap">
+        <figcaption>
+          <strong>Order 482</strong> <span>Illustrative checks</span>
+        </figcaption>
+        <ol>
+          {(
+            [
+              [Database, "Tools", "Check the carrier", "Parcel delayed"],
+              [NotebookTabs, "Memory", "Keep the new date", "Due tomorrow"],
+              [ShieldCheck, "Permissions", "Check the policy", "Draft only"],
+              [FileCheck2, "Verification", "Match the evidence", "Ready for review"],
+            ] as const
+          ).map(([Icon, name, task, fact]) => (
+            <li key={name}>
+              <Icon />
+              <strong>{name}</strong>
+              <span>{task}</span>
+              <b>{fact}</b>
+            </li>
+          ))}
+        </ol>
+      </figure>
       <section className="forest" id="simulation">
         <div className="wrap">
           <div className="studioIntro">

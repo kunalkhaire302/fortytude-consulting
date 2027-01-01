@@ -1,4 +1,12 @@
-# Why a crossing?
+# Intelligence, engineered.
+
+The [previous opening](deliverables/v2/after/hero.png) gave the headline, supporting copy and actions a single center axis. The [new spread](deliverables/after/hero.png) lets the headline own the left margin while the short project description and action sit together. A full-width landscape connects them. In a short viewport, no one has to finish a sequence to reach the brief.
+
+The animated envelope connects the customer's message to the handoff illustrated on Contact. Its path continues through order 482. The four outcomes remain readable at every scroll position. At the desk, a two-ended trace distinguishes a carrier lookup from saved context, policy enforcement and approval. Read the [storyboard](MOTION_DESIGN.md) for timing and fallbacks.
+
+On phones a labeled selector and a short trace replace the nine-node diagram. All nine choices remain available. In Capabilities the problem appears above the sample, so readers know what to look for. In Approach the five-part meter tracks the changing schedule. The project objective now describes its minimum length before validation.
+
+## Why a crossing?
 
 Fortytude’s most difficult sale is a distinction. A model can suggest a reply about a missing parcel. Someone still has to check the order and decide what the company is willing to promise. The redesign gives that gap a physical shape, then lets visitors examine the software that closes it.
 

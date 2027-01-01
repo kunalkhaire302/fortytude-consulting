@@ -1,3 +1,23 @@
+# Final pass · V2 baseline b5c0c03
+
+The [archived screens](deliverables/v2/after/) cover every route at 1440, 768 and 390. The local export and public deployment were checked in Chrome. The previous audit follows below. Findings describe visible design limitations unless marked as a risk.
+
+|Priority and component|Evidence|Impact|Planned correction|Status and check|
+|---|---|---|---|---|
+|High · hero and motion|[Opening](deliverables/v2/sections/hero.png) and [comparison](deliverables/v2/sections/question.png)|A timed line finishes independently of reading. The next section loses the request.|Stagger the opening type and continue the route into four checks.|Implemented · [scrub and resize](tests/e2e/motion.spec.ts)|
+|High · simulator|[Permissions](deliverables/v2/interactions/5-policy.png)|The parcel tracker looks the same in several steps. The software handoff is implicit.|Show operation, destination and evidence together.|Implemented · [policy handoff](deliverables/interactions/5-policy.png)|
+|High · architecture|[Phone](deliverables/v2/after/agent-harnesses-mobile.png)|Three columns compress labels to 10.5px at 320px. Misreading is a risk.|Give mobile a full-size single choice control.|Implemented · [mobile picker](deliverables/mobile/agent-harnesses.png)|
+|Medium · capabilities|[Index](deliverables/v2/after/capabilities-desktop.png)|The problem appears below the sample and the heading repeats the selection.|Lead with the problem and reveal the example in context.|Implemented · [updated index](deliverables/after/capabilities-desktop.png)|
+|Medium · project|[Planner](deliverables/v2/sections/together.png)|The five rows lack a visual link to progress in the planner.|Join the steps and show cumulative progress.|Implemented · [fourth phase](deliverables/interactions/validation-phase.png)|
+|Medium · form|[Errors](deliverables/v2/interactions/validation.png)|The minimum length appears only after a failed attempt.|Show guidance before typing and group the preview actions.|Implemented · [focus and guidance](deliverables/interactions/validation.png)|
+|Medium · navigation and footer|[Menu](deliverables/v2/interactions/menu.png) and [closing](deliverables/v2/sections/footer.png)|Uniform pills, abrupt disclosure and a static closing drawing weaken continuity.|Keep the legible F and active links. Differentiate actions, animate menu and resolve the route.|Implemented · [menu](deliverables/interactions/menu.png) and [closing](deliverables/motion/1366-footer-2.png)|
+
+## Three review passes
+
+1. Composition. Compared the V2 screens with the new opening, shortened the order caption and reduced unused space below the simulator record. Kept the bridge and letter because the request connects them.
+2. Motion and responsive behavior. The first closing path ended short at maximum scroll. Its timeline now finishes during entry. Checked the disclosure against the moving envelope, repositioned phone guidance and retained the service picker.
+3. Polish and regression. Tested landscape resizing, repeated selections, history, delayed artwork and reduced motion. Replaced a cross-document transition that Chrome aborted during playback navigation. The incoming page now animates independently of the outgoing page.
+
 # V2 design and usability audit
 
 Reviewed the static Next.js App Router export at revision 3cfd555, its public Vercel deployment and the working files. The [local baseline](deliverables/before/) and [hosted captures](deliverables/before/live/) cover five routes at 1440, 768 and 390 pixels. Severity ranks consequences for this assignment. **Observed** means visible or reproduced, **judgment** is a design critique and **risk** needs visitor research. No user participants were involved.

@@ -4,6 +4,7 @@ import "@fontsource-variable/newsreader/wght-italic.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import "./site.css";
 import "./sections.css";
+import "./motion.css";
 import { Header } from "@/components/Header";
 import { Brand, CTA, Span } from "@/components/shared";
 import { links } from "@/content";

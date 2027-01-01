@@ -42,6 +42,11 @@ export function Process() {
         <div className={"planner step" + index}>
           <p className="mono">Illustrative project / Dispatch planner</p>
           <h2 aria-live="polite">{changes[index]}</h2>
+          <div className="phaseMeter" aria-label={"Phase " + (index + 1) + " of 5"} role="img">
+            {phases.map(([p], i) => (
+              <i className={i <= index ? "done" : ""} key={p} />
+            ))}
+          </div>
           <div className="schedule">
             <div className="hours">
               <span>09:00</span>

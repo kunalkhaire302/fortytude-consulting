@@ -8,7 +8,7 @@ import {
   ArrowDown,
   ArrowLeft,
   Mail,
-  BrainCircuit,
+  Sparkles,
   Route,
   Database,
   ShieldCheck,
@@ -42,17 +42,7 @@ const nodes = [
     "Log the delivery receipt and close the task. Treat fulfillment as a separate, authorized transaction.",
   ],
 ];
-const icons = [
-  Mail,
-  BrainCircuit,
-  Route,
-  ShieldCheck,
-  Database,
-  NotebookTabs,
-  CheckCheck,
-  UserRound,
-  Send,
-];
+const icons = [Mail, Sparkles, Route, ShieldCheck, Database, NotebookTabs, CheckCheck, UserRound, Send];
 const transfers = [
   "Send the objective to the model",
   "Propose a lookup to the coordinator",
@@ -69,6 +59,24 @@ export function Explorer() {
   const [title, body, tech] = nodes[index];
   return (
     <section id="architecture" aria-label="Interactive architecture" className="architecture">
+      <label className="phonePath">
+        Follow the request
+        <select
+          aria-label="Follow the request"
+          value={index}
+          onChange={(e) => choose(Number(e.target.value))}
+        >
+          {nodes.map(([label], i) => (
+            <option key={label} value={i}>
+              {i + 1}. {label}
+            </option>
+          ))}
+        </select>
+        <span>
+          {index ? nodes[index - 1][0] : "Start"} <ArrowRight /> <b>{title}</b> <ArrowRight />{" "}
+          {nodes[index + 1]?.[0] ?? "Done"}
+        </span>
+      </label>
       <div className="drawing">
         <Choices
           className="network"

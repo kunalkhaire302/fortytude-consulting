@@ -45,6 +45,7 @@ export function Span({ className = "" }) {
         fill="none"
         stroke="currentColor"
       />
+      <path className="finish" stroke="var(--burn)" strokeWidth="3" d="M0 9H400" />
       <path d="M0 4H400" stroke="currentColor" strokeDasharray="1 3" strokeWidth="6" />
     </svg>
   );

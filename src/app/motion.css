@@ -1,0 +1,589 @@
+/* Editorial spread and the route through one order */
+:root {
+  --unit: 8px;
+  --corner: 5px;
+  --control: 48px;
+  --route: 2px;
+  --page: 300ms;
+  --signal: #ab4022;
+}
+.cta {
+  border-radius: var(--corner);
+}
+.bar .cta {
+  border-radius: 2px;
+}
+.heroCopy {
+  display: grid;
+  grid-template-columns: 60% 36%;
+  gap: 4%;
+  align-items: center;
+  text-align: left;
+  padding-top: clamp(54px, 6vw, 110px);
+}
+.hero h1 {
+  font-size: min(9.3vw, 151px);
+  line-height: 0.94;
+  letter-spacing: -0.079em;
+  margin-left: -0.045em;
+}
+.hero h1 em {
+  display: block;
+  margin: 0.085em 0 0 0.49em;
+  font-weight: 390;
+  letter-spacing: -0.064em;
+}
+.heroCopy p {
+  margin: 0;
+  max-width: 30em;
+  font-size: clamp(18px, 1.54vw, 25px);
+  text-wrap: pretty;
+}
+.actions {
+  margin: 24px 0 0;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.actions .cta {
+  padding-inline: 18px;
+  gap: 10px;
+}
+.hero .crossing {
+  margin-top: -3vw;
+}
+.crossing picture {
+  mask-image: linear-gradient(transparent, #000 27%, #000 82%, transparent);
+}
+.dropLine {
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  bottom: 0;
+  left: calc(50% - 1px);
+  width: var(--route);
+  background: var(--signal);
+  transform-origin: top;
+  z-index: -1;
+}
+.crossRoute {
+  z-index: 1;
+}
+.question {
+  position: relative;
+  padding-block: clamp(42px, 5vw, 90px);
+}
+.question:before,
+.circuit:after,
+.together ol:before {
+  content: "";
+  position: absolute;
+  width: 2px;
+  left: calc(50% - 1px);
+  inset-block: 0;
+  background: var(--signal);
+  transform-origin: top;
+}
+.question h2 {
+  margin: 0;
+}
+.circuit {
+  position: relative;
+  padding-bottom: 72px;
+}
+.circuit:after {
+  top: auto;
+  height: 48px;
+}
+.circuit figcaption,
+.circuit li,
+.handoff,
+.phonePath span {
+  display: flex;
+  align-items: center;
+}
+.circuit figcaption {
+  margin: auto;
+  width: fit-content;
+  gap: 12px;
+  padding: 12px 20px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 15px;
+}
+.circuit figcaption strong {
+  color: var(--leaf);
+}
+.circuit ol {
+  position: relative;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 40px 0 0;
+}
+.circuit ol:before {
+  content: "";
+  position: absolute;
+  inset: 60px 12.5% auto;
+  border-top: 2px solid var(--signal);
+  transform-origin: left;
+}
+.circuit ol:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(50% - 1px);
+  height: 60px;
+  border-left: 2px solid var(--signal);
+}
+.circuit li {
+  position: relative;
+  flex-direction: column;
+  gap: 4px;
+}
+.circuit svg {
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  background: var(--paper);
+  border: 1px solid var(--burn);
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+.circuit strong {
+  font-weight: 590;
+}
+.circuit li strong {
+  font-size: clamp(20px, 1.8vw, 30px);
+  letter-spacing: -0.045em;
+}
+.circuit li span {
+  color: var(--body);
+}
+.circuit b {
+  font-weight: 520;
+  color: var(--burn);
+}
+.handoff {
+  margin-top: 20px;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 550;
+}
+.handoff i {
+  flex: 1;
+  height: 2px;
+  background: var(--signal);
+  position: relative;
+  transform-origin: left;
+}
+.handoff svg {
+  position: absolute;
+  right: -4px;
+  top: -10px;
+  color: var(--signal);
+  width: 20px;
+  height: 22px;
+}
+.report {
+  min-height: 364px;
+}
+.track label {
+  align-self: center;
+  height: 100%;
+}
+.phonePath {
+  display: none;
+}
+.serviceView h2 {
+  margin-top: 0;
+}
+.serviceView .sample {
+  margin: 28px 0;
+}
+.serviceView .lead {
+  min-height: 3em;
+}
+.phaseMeter {
+  display: flex;
+  gap: 5px;
+  margin: 20px 0 32px;
+}
+.phaseMeter i {
+  flex: 1;
+  height: 4px;
+  background: #61786a;
+}
+.phaseMeter .done {
+  background: var(--leaf);
+  transition: background var(--move);
+}
+.together ol {
+  position: relative;
+  padding-left: 30px;
+}
+.together ol:before {
+  left: 5px;
+}
+.together li {
+  position: relative;
+}
+.together li:before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: -30px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 4px var(--paper);
+}
+.field small {
+  color: var(--body);
+  font-size: 14px;
+}
+.field input,
+.field textarea,
+select,
+.brief textarea {
+  border-radius: var(--corner);
+  transition:
+    border-color var(--fast),
+    background var(--fast);
+}
+.field :is(input, textarea, select):focus {
+  background: white;
+}
+.field input,
+select {
+  min-height: var(--control);
+}
+.brief > div {
+  padding-block: var(--unit);
+  flex-wrap: wrap;
+}
+.finish {
+  transform-origin: left;
+}
+@media (max-width: 1280px) {
+  .actions {
+    gap: 6px;
+    flex-direction: column;
+    align-items: start;
+    margin-top: 18px;
+  }
+  .heroCopy {
+    grid-template-columns: 58% 38%;
+  }
+  .hero h1 {
+    font-size: 9vw;
+  }
+}
+@media (max-width: 960px) {
+  .heroCopy {
+    grid-template-columns: 55% 42%;
+    gap: 3%;
+  }
+  .hero h1 {
+    font-size: 8.7vw;
+  }
+  .heroCopy p {
+    font-size: 17px;
+  }
+  .hero .crossing {
+    margin-top: 0;
+  }
+  .circuit li {
+    font-size: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .heroCopy {
+    display: block;
+    padding-top: 42px;
+  }
+  .hero h1 {
+    font-size: min(14.5vw, 88px);
+  }
+  .heroCopy p {
+    margin: 24px 0 0;
+    font-size: 17px;
+  }
+  .actions {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px 20px;
+  }
+  .hero .crossing {
+    margin-top: -3vw;
+  }
+  .question:before {
+    display: none;
+  }
+  .question h2 {
+    margin-bottom: 18px;
+  }
+  .circuit figcaption {
+    font-size: 14px;
+    padding: 12px;
+    gap: 8px;
+    width: 100%;
+    justify-content: center;
+  }
+  .circuit ol {
+    grid-template-columns: 1fr;
+    padding: 16px 0 0;
+    gap: 20px;
+  }
+  .circuit ol:before {
+    inset: 0 auto 28px 20px;
+    border: 0;
+    border-left: 2px solid var(--signal);
+    transform-origin: top;
+  }
+  .circuit ol:after {
+    display: none;
+  }
+  .circuit li {
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    column-gap: 18px;
+    row-gap: 0;
+    font-size: 15px;
+  }
+  .circuit svg {
+    grid-row: span 3;
+    margin: 0;
+  }
+  .handoff {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .report {
+    min-height: 390px;
+  }
+  .drawing {
+    display: none;
+  }
+  .phonePath {
+    padding-top: 18px;
+    display: grid;
+    gap: 12px;
+    font-weight: 540;
+  }
+  .phonePath span {
+    padding: 18px 6px;
+    justify-content: space-evenly;
+    gap: 3px;
+    background: var(--sage);
+    font-size: clamp(12px, 3.3vw, 16px);
+    flex-wrap: wrap;
+  }
+  .phonePath svg {
+    width: 16px;
+    color: var(--burn);
+  }
+  .phonePath select {
+    width: 100%;
+  }
+  .serviceView .lead {
+    min-height: auto;
+  }
+  .together ol {
+    padding-left: 26px;
+  }
+  .together li:before {
+    left: -26px;
+  }
+}
+@media (max-width: 370px) {
+  .handoff {
+    font-size: 12px;
+  }
+  .report {
+    min-height: 442px;
+  }
+  .circuit figcaption {
+    font-size: 13px;
+  }
+  .phonePath span {
+    font-size: 11px;
+  }
+}
+.dispatch {
+  display: none;
+}
+.crossRoute:has([aria-expanded="true"]) .dispatch {
+  visibility: hidden;
+}
+@keyframes deliver {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+@keyframes join {
+  from {
+    transform: scaleY(0.02);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes settle {
+  from {
+    transform: translateY(16px);
+    opacity: 0.65;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes unseal {
+  from {
+    clip-path: inset(0 12% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes flow {
+  from {
+    stroke-dashoffset: 52;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes deck {
+  from {
+    transform: scaleX(0.14);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .heroCopy {
+    animation: none;
+  }
+  .hero h1 em {
+    animation: settle var(--story) var(--ease);
+  }
+  .handoff i {
+    animation: deck var(--story) var(--ease);
+  }
+  .network .chosen .direction {
+    stroke-dasharray: 52;
+    animation: flow var(--story) var(--ease);
+  }
+  .sample {
+    animation: unseal var(--story) var(--ease);
+  }
+  @media (max-width: 960px) {
+    .bar nav {
+      opacity: 0;
+      transform: translateY(-8px);
+      transition:
+        opacity var(--fast),
+        transform var(--fast),
+        display var(--fast) allow-discrete;
+    }
+    .bar .disclosure[open] + nav {
+      opacity: 1;
+      transform: none;
+    }
+    @starting-style {
+      .bar .disclosure[open] + nav {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+    }
+  }
+  main:not(:has(:target)) {
+    animation: settle var(--page) var(--ease);
+  }
+  @supports (animation-timeline: view()) {
+    .crossing {
+      view-timeline: --cross block;
+    }
+    .crossRoute i {
+      animation: deck linear both;
+      animation-timeline: --cross;
+      animation-range: cover 20% cover 56%;
+    }
+    .dispatch {
+      display: block;
+      position: absolute;
+      pointer-events: none;
+      inset: 0;
+      animation: deliver linear both;
+      animation-timeline: --cross;
+      animation-range: cover 20% cover 56%;
+    }
+    .dispatch svg {
+      position: absolute;
+      top: 12px;
+      left: -19px;
+      filter: drop-shadow(0px 2px 2px #182e2544);
+    }
+    .dropLine {
+      animation: join linear both;
+      animation-timeline: --cross;
+      animation-range: cover 38% cover 66%;
+    }
+    .question,
+    .circuit,
+    .together ol,
+    footer {
+      view-timeline: --read block;
+    }
+    .question:before,
+    .together ol:before {
+      animation: join linear both;
+      animation-timeline: --read;
+      animation-range: cover 12% cover 50%;
+    }
+    .circuit ol:before {
+      animation: deck linear both;
+      animation-timeline: --read;
+      animation-range: cover 15% cover 43%;
+    }
+    .finish {
+      animation: deck linear both;
+      animation-timeline: --read;
+      animation-range: entry 0% entry 90%;
+    }
+    .circuit li {
+      animation: settle linear both;
+      animation-timeline: --read;
+      animation-range: cover 12% cover 42%;
+    }
+    @media (max-width: 760px) {
+      .circuit ol:before {
+        animation-name: join;
+      }
+    }
+  }
+}
+@media (hover: hover) {
+  .serviceLinks a:hover,
+  .textLink:hover {
+    color: var(--burn);
+  }
+  .forest .textLink:hover {
+    color: white;
+  }
+}

@@ -96,7 +96,7 @@ export function Inquiry({ category = "" }) {
       id: key,
       required: ["name", "email", "description", "category"].includes(key),
       "aria-invalid": !!errors[key],
-      "aria-describedby": errors[key] ? key + "-error" : undefined,
+      "aria-describedby": errors[key] ? key + "-error" : key === "description" ? "goalHint" : undefined,
       disabled: busy,
     };
     return (
@@ -108,6 +108,9 @@ export function Inquiry({ category = "" }) {
         }}
       >
         <label htmlFor={key}>{label}</label>
+        {key === "description" && (
+          <small id="goalHint">What should change for your team? Use at least 10 characters.</small>
+        )}
         {type === "select" ? (
           <select {...props} ref={first} defaultValue={categories.includes(category) ? category : ""}>
             <option value="">{placeholder}</option>

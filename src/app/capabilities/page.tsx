@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { services } from "@/content";
 import { Catalogue } from "@/components/Catalogue";
 import { meta } from "@/meta";
@@ -14,23 +13,15 @@ export default function Capabilities() {
       <h1>
         What we <em>build.</em>
       </h1>
-      <Suspense
-        fallback={
-          <div className="pending" role="status">
-            <span>Opening the service index…</span>
-            <noscript>
-              {services.map((s) => (
-                <div key={s.title}>
-                  <h2>{s.title}</h2>
-                  <p>{s.build}</p>
-                </div>
-              ))}
-            </noscript>
+      <Catalogue />
+      <noscript>
+        {services.map((s) => (
+          <div key={s.title}>
+            <h2>{s.title}</h2>
+            <p>{s.build}</p>
           </div>
-        }
-      >
-        <Catalogue />
-      </Suspense>
+        ))}
+      </noscript>
       <div className="catEnd">
         <p>Not sure which service fits?</p>
         <TextLink href="/approach/">See how we define a project</TextLink>
