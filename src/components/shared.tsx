@@ -73,4 +73,3 @@ export function Closing({ title = "Let’s build something that works beyond the
 export function number(n: number) {
   return String(n + 1).padStart(2, "0");
 }
-

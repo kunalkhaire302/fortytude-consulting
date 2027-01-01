@@ -61,11 +61,7 @@ export function Header() {
           {links.map(([href, title]) => (
             <a
               key={href}
-              aria-current={
-                path.replace(/\/$/, "") === href.slice(0, -1)
-                  ? "page"
-                  : undefined
-              }
+              aria-current={path.replace(/\/$/, "") === href.slice(0, -1) ? "page" : undefined}
               href={href}
             >
               {title}

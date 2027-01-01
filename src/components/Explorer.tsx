@@ -1,4 +1,5 @@
 "use client";
+import { InteractiveButton } from "./InteractiveButton";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { layers, services } from "@/content";
@@ -13,11 +14,11 @@ export function Explorer() {
       <div className="explorer">
         <div role="group" aria-label="Architecture layers" className="layers">
           {layers.map(([name], i) => (
-            <button key={name} aria-pressed={i === index} onClick={() => select(i)}>
+            <InteractiveButton key={name} aria-pressed={i === index} onClick={() => select(i)}>
               <span className="mono">{number(i)}</span>
               {name}
               <ArrowUpRight />
-            </button>
+            </InteractiveButton>
           ))}
         </div>
         <div className="layerText" aria-live="polite">
@@ -79,7 +80,7 @@ export function ServiceIndex({ full = false, initial = 0 }) {
         return (
           <div className="service" key={service.title}>
             <h3>
-              <button
+              <InteractiveButton
                 aria-expanded={selected}
                 aria-controls={"service-" + i}
                 onClick={() => setActive(selected ? null : i)}
@@ -87,7 +88,7 @@ export function ServiceIndex({ full = false, initial = 0 }) {
                 <span className="mono">{number(i)}</span>
                 {service.title}
                 {selected ? <Minus /> : <Plus />}
-              </button>
+              </InteractiveButton>
             </h3>
             <div className="reveal" inert={!selected} id={"service-" + i}>
               <div>

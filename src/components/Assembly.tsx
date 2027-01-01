@@ -1,4 +1,5 @@
 "use client";
+import { InteractiveButton } from "./InteractiveButton";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { number } from "./shared";
@@ -111,14 +112,14 @@ export function Assembly() {
           })}
         </svg>
         {calls.map(([name], i) => (
-          <button
+          <InteractiveButton
             key={name}
             aria-pressed={active === i + 1}
             onClick={() => select(active === i + 1 ? 0 : i + 1)}
             className={"call mono pin" + i}
           >
             {name}
-          </button>
+          </InteractiveButton>
         ))}
       </div>
       <figcaption>
@@ -126,12 +127,20 @@ export function Assembly() {
           <span className="mono">Fig. {number(active)}</span>
           <span>{active ? calls[active - 1][1] : "Agent harness"}</span>
         </div>
-        <button className="round" aria-label="Previous layer" onClick={() => select((active + 4) % 5)}>
+        <InteractiveButton
+          className="round"
+          aria-label="Previous layer"
+          onClick={() => select((active + 4) % 5)}
+        >
           <ArrowLeft />
-        </button>
-        <button className="round" aria-label="Next layer" onClick={() => select((active + 1) % 5)}>
+        </InteractiveButton>
+        <InteractiveButton
+          className="round"
+          aria-label="Next layer"
+          onClick={() => select((active + 1) % 5)}
+        >
           <ArrowRight />
-        </button>
+        </InteractiveButton>
       </figcaption>
     </figure>
   );

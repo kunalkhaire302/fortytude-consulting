@@ -1,4 +1,5 @@
 "use client";
+import { InteractiveButton } from "./InteractiveButton";
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Play, Pause, RotateCcw, Check, ChevronDown } from "lucide-react";
 import { stages } from "@/content";
@@ -31,14 +32,14 @@ export function Simulator() {
     <div className="sim">
       <div className="track" role="group" aria-label="Simulation stages">
         {stages.map(([name], i) => (
-          <button
+          <InteractiveButton
             key={name}
             aria-pressed={step === i}
             onClick={() => go(i)}
             className={step > i ? "done" : ""}
           >
             <span>{step > i ? <Check size={17} /> : number(i)}</span> <b>{name}</b>
-          </button>
+          </InteractiveButton>
         ))}
       </div>
       <div className="simBody" aria-live="polite" aria-atomic="true">
@@ -68,7 +69,7 @@ export function Simulator() {
         </div>
       </div>
       <div className="controls">
-        <button
+        <InteractiveButton
           className="cta"
           onClick={() => {
             if (step === last) setStep(0);
@@ -77,26 +78,26 @@ export function Simulator() {
         >
           {playing ? <Pause /> : <Play />}
           {playing ? "Pause" : step === last ? "Replay" : "Play simulation"}
-        </button>
-        <button className="round" aria-label="Reset simulation" onClick={() => go(0)}>
+        </InteractiveButton>
+        <InteractiveButton className="round" aria-label="Reset simulation" onClick={() => go(0)}>
           <RotateCcw />
-        </button>
-        <button
+        </InteractiveButton>
+        <InteractiveButton
           className="round"
           aria-label="Previous step"
           disabled={!step}
           onClick={() => go(step - 1)}
         >
           <ArrowLeft />
-        </button>
-        <button
+        </InteractiveButton>
+        <InteractiveButton
           className="round"
           aria-label="Next step"
           disabled={step === last}
           onClick={() => go(step + 1)}
         >
           <ArrowRight />
-        </button>
+        </InteractiveButton>
       </div>
     </div>
   );

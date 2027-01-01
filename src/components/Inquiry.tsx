@@ -1,4 +1,5 @@
 "use client";
+import { InteractiveButton } from "./InteractiveButton";
 import { useSearchParams } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 import { z } from "zod";
@@ -81,7 +82,7 @@ export function Inquiry({ category = "" }) {
                 ),
             )}
           </dl>
-          <button
+          <InteractiveButton
             className="cta black"
             onClick={() => {
               setSummary(null);
@@ -89,7 +90,7 @@ export function Inquiry({ category = "" }) {
             }}
           >
             Edit inquiry
-          </button>
+          </InteractiveButton>
         </div>
       )}
       <form method="dialog" hidden={!!summary} onSubmit={submit} noValidate aria-busy={busy}>
@@ -164,7 +165,7 @@ export function Inquiry({ category = "" }) {
             {errors.website}
           </p>
         )}
-        <button type="submit" className="cta" disabled={busy}>
+        <InteractiveButton type="submit" className="cta" disabled={busy}>
           {busy ? (
             <>
               Checking…
@@ -176,7 +177,7 @@ export function Inquiry({ category = "" }) {
               <ArrowUpRight />
             </>
           )}
-        </button>
+        </InteractiveButton>
       </form>
     </div>
   );
